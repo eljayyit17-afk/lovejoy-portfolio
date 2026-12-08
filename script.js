@@ -38,7 +38,7 @@ const PROJECTS = {
       'MySQL'
     ],
 
-    source: 'https://github.com/eljayyit17-afk/e-kalinga'
+    source: null // Private capstone repository; public case overview is available.
   },
 
   attendance: {
@@ -87,7 +87,7 @@ const PROJECTS = {
       'Interactive Assessment'
     ],
 
-    source: null
+    source: 'https://github.com/eljayyit17-afk/big-five-personality-test'
   }
 };
 
