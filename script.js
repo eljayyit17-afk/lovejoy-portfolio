@@ -1,946 +1,587 @@
-
 'use strict';
 
-/* ==============================================
-   LOVE JOY ITABLE — PORTFOLIO
-   VIOLET / LAVENDER TERMINAL THEME
-
-   Main JavaScript
-   - Dark / Light Theme
-   - Mobile Navigation
-   - Scroll Progress
-   - Section Reveal
-   - Project Filters
-   - Project Details Dialog
-   - GitHub Username Copy
-   - Toast Notifications
-   ============================================== */
-
-
-/* ==============================================
-   PROJECT INFORMATION
-   ============================================== */
-
-const PROJECTS = {
-  ekalinga: {
-    kicker: 'BSIT CAPSTONE · MANDALUYONG CITY',
-
-    title: 'e-Kalinga',
-
-    description:
-      'e-Kalinga is our BSIT capstone project developed for the Solo Parent Department of Mandaluyong City. Built with Laravel, Blade, Tailwind CSS, and MySQL, the platform supports solo-parent registration, applications, annual renewals, member management, appointments, announcements, and administrative reports. Our goal was to make local community services easier to access and manage.',
-
-    tech: [
-      'Laravel',
-      'PHP',
-      'Blade',
-      'Tailwind CSS',
-      'MySQL'
-    ],
-
-    source: null // Private capstone repository; public case overview is available.
-  },
-
-  attendance: {
-  kicker: 'FULL-STACK WEB APPLICATION',
-  title: 'Attendify — Attendance Monitoring System',
-  description:
-    'A full-stack employee attendance and workforce management system featuring employee account management, secure role-based authentication, real-time clock-in and clock-out, work schedules, vacation leave (VL), sick leave (SL), absence tracking, holiday management, and attendance reports.',
-
-  tech: [
-    'Laravel',
-    'PHP',
-    'Livewire',
-    'Tailwind CSS',
-    'MySQL'
-  ],
-
-  source: 'https://github.com/eljayyit17-afk/attendify',
-  demo: null // Replace with actual hosted Attendify URL
-},
-
-  visitorlog: {
-  kicker: 'PROJECT · VISITOR MANAGEMENT',
-  title: 'VisitFlow',
-  description: 'A web-based Visitor Log System built using Native PHP and MySQL. Features visitor registration, real-time check-in and check-out tracking, admin dashboard, visitor search, and downloadable reports.',
-  tech: [
-    'PHP',
-    'MySQL',
-    'Bootstrap 5',
-    'JavaScript',
-    'HTML',
-    'CSS'
-  ],
-  source: 'https://github.com/eljayyit17-afk/visitor-log-system'
-},
-
-  bigfive: {
-    kicker: 'PROJECT · ASSESSMENT',
-
-    title: 'Big Five Personality Test',
-
-    description:
-      'An interactive project centered on presenting a personality assessment through an approachable interface, balancing useful information with an easy-to-follow experience.',
-
-    tech: [
-      'User Experience',
-      'Interactive Assessment'
-    ],
-
-    source: 'https://github.com/eljayyit17-afk/big-five-personality-test'
-  }
-};
-
-
-/* ==============================================
-   DOM HELPERS
-   ============================================== */
-
-const $ = (selector) => {
-  return document.querySelector(selector);
-};
-
-const $$ = (selector) => {
-  return Array.from(
-    document.querySelectorAll(selector)
-  );
-};
-
-
-/* ==============================================
-   DARK / LIGHT THEME SWITCHER
-   ============================================== */
-
 const root = document.documentElement;
+root.classList.add('js');
 
-const themeToggle = $('#theme-toggle');
+// Keep the reading order aligned with the visual prototype after progressive enhancement.
+const mainContent = document.querySelector('main');
+['projects', 'creative', 'about', 'skills', 'experience', 'certifications', 'contact'].forEach(id => {
+  const section = document.getElementById(id);
+  if (mainContent && section) mainContent.append(section);
+});
+const sectionLabels = { projects: '01 / SELECTED WORK', creative: '02 / CREATIVE PORTFOLIO', about: '03 / GET TO KNOW ME', skills: '04 / MY TOOLKIT', experience: '05 — PROFESSIONAL JOURNEY', certifications: '06 / CONTINUOUS LEARNING', contact: '07 / SAY HELLO' };
+Object.entries(sectionLabels).forEach(([id, label]) => {
+  const labelNode = document.querySelector(`#${id} .eyebrow`);
+  if (labelNode) labelNode.textContent = label;
+});
+document.querySelectorAll('.site-footer .navbar-brand').forEach(brand => { brand.innerHTML = 'lj<span>.</span>'; });
 
-const THEME_STORAGE_KEY = 'lj-theme';
+// Keep the hero copy aligned with the current portfolio direction.
+const heroEyebrow = document.querySelector('.intro-section .eyebrow');
+const heroActions = document.querySelector('.intro-actions');
+if (heroEyebrow) heroEyebrow.textContent = 'HELLO, NICE TO MEET YOU.';
+if (heroActions) heroActions.innerHTML = '<div class="intro-primary-actions" aria-label="Primary actions"><a class="button button-primary" href="#projects">Explore my work</a><a class="button button-secondary" href="#contact">Get in touch</a></div><div class="intro-secondary-actions" aria-label="Secondary links"><a class="text-link intro-resume" href="./CV-ITABLE,LOVE%20JOY%202.pdf" target="_blank" rel="noopener noreferrer">View résumé <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a><a class="text-link intro-github" href="https://github.com/eljayyit17-afk" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></div><div class="intro-supporting-actions"><p class="intro-availability"><span class="opportunity-dot" aria-hidden="true"></span> Open to opportunities</p></div>';
 
-const THEME_COLORS = {
-  dark: '#100d1c',
-  light: '#faf7ff'
-};
-
-
-// Load saved theme
-
-function loadSavedTheme() {
-  try {
-    const savedTheme = localStorage.getItem(
-      THEME_STORAGE_KEY
-    );
-
-    if (
-      savedTheme === 'dark' ||
-      savedTheme === 'light'
-    ) {
-      root.dataset.theme = savedTheme;
-    }
-
-  } catch (error) {
-    // The website still works if storage is blocked.
-    console.warn(
-      'Theme preference could not be loaded.',
-      error
-    );
-  }
+const experienceSection = document.querySelector('#experience');
+if (experienceSection) {
+  const experiences = [
+    ['Magellan Solutions', 'Web Development Intern (OJT)', 'Web Development', ['Supported the development and maintenance of Laravel-based web applications.', 'Assisted with frontend and backend development tasks.', 'Worked with PHP, Tailwind CSS, JavaScript, and PostgreSQL.', 'Assisted in debugging and improving existing system functionality.']],
+    ['Dynamic Summit Life Insurance Agency', 'On-the-Job Training (OJT)', 'Administration & Digital Operations', ['Assisted with administrative tasks and document organization.', 'Supported email communication and daily office operations.', 'Gained experience using Meta Business Suite.', 'Assisted with digital content and promotional activities.']],
+    ['Freelance Virtual Assistant', 'Virtual Assistant', 'Freelancing & Digital Support', ['Provided administrative and digital support.', 'Created promotional posters and visual materials.', 'Prepared and published social media promotional content.', 'Gained experience with Slack, Meta Ads, and digital collaboration tools.']]
+  ];
+  const list = experiences.map(([organization, role, category, responsibilities], index) => `<article class="experience-entry"><div class="experience-summary"><span class="experience-icon" aria-hidden="true">${['✦', '✿', '◇'][index]}</span><div class="experience-heading"><p class="experience-organization">${organization}</p><h3>${role}</h3><p class="experience-category">${category}</p></div><button class="experience-toggle" type="button" aria-expanded="false" aria-controls="experience-details-${index + 1}"><span aria-hidden="true">+</span><span class="visually-hidden">Show responsibilities</span></button></div><div class="experience-details" id="experience-details-${index + 1}" hidden><ul>${responsibilities.map(item => `<li>${item}</li>`).join('')}</ul></div></article>`).join('');
+  experienceSection.innerHTML = `<div class="container"><div class="row g-5"><div class="col-lg-4"><p class="eyebrow">05 — PROFESSIONAL JOURNEY</p><h2 id="experience-heading">What I've done.</h2></div><div class="col-lg-7 offset-lg-1 experience-list">${list}</div></div></div>`;
+  experienceSection.querySelectorAll('.experience-toggle').forEach(toggle => toggle.addEventListener('click', () => {
+    const details = document.getElementById(toggle.getAttribute('aria-controls'));
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    toggle.querySelector('[aria-hidden="true"]').textContent = expanded ? '+' : '−';
+    toggle.querySelector('.visually-hidden').textContent = expanded ? 'Show responsibilities' : 'Hide responsibilities';
+    if (details) details.hidden = expanded;
+  }));
 }
 
+const creativeWorks = [
+  { title: 'Family Bundle', category: 'Insurance Promotions', image: 'assets/creative/family-bundle.webp' },
+  { title: 'The Truth Is', category: 'Insurance Awareness', image: 'assets/creative/critical-illness-reminder.webp' },
+  { title: 'Insurance Is for Everyone', category: 'Insurance Awareness', image: 'assets/creative/insurance-reminder.webp' },
+  { title: 'Real Talk Lang', category: 'Social Media Engagement', image: 'assets/creative/real-talk.webp' },
+  { title: 'Health and Financial Preparedness', category: 'Insurance Awareness', image: 'assets/creative/health-awareness.webp' },
+  { title: 'Free Licensure Exam', category: 'Recruitment', image: 'assets/creative/licensure-exam.webp' }
+];
+const creativeHighlights = creativeWorks.slice(0, 5);
+const creativeCategories = ['All works', 'Insurance Awareness', 'Insurance Promotions', 'Business & SaaS Promotional Graphics', 'Financial Awareness', 'Recruitment', 'Team Campaigns', 'Event Announcements', 'Social Media Engagement'];
+const creativeGallery = document.querySelector('.creative-gallery');
+const creativeFilters = document.querySelector('.creative-filters');
+const creativeViewAll = document.querySelector('.creative-view-all');
+const creativeHighlightStack = document.querySelector('.creative-highlight-stack');
+let creativeFilter = 'All works';
+let creativeShowAll = false;
+let creativeLightbox;
+let creativeLightboxIndex = 0;
 
-// Update theme button and browser theme color
-
-function syncThemeButton() {
-  const currentTheme =
-    root.dataset.theme === 'light'
-      ? 'light'
-      : 'dark';
-
-  const nextTheme =
-    currentTheme === 'dark'
-      ? 'light'
-      : 'dark';
-
-  // Update accessible button label
-
-  if (themeToggle) {
-    themeToggle.setAttribute(
-      'aria-label',
-      `Switch to ${nextTheme} theme`
-    );
-
-    themeToggle.setAttribute(
-      'title',
-      `Switch to ${nextTheme} theme`
-    );
-
-    themeToggle.setAttribute(
-      'aria-pressed',
-      String(currentTheme === 'light')
-    );
-  }
-
-  // Update browser toolbar color
-
-  const metaTheme = $(
-    'meta[name="theme-color"]'
-  );
-
-  if (metaTheme) {
-    metaTheme.setAttribute(
-      'content',
-      THEME_COLORS[currentTheme]
-    );
-  }
+function creativeCardMarkup(work, index, modifier = '') {
+  return `<button class="creative-card${modifier ? ` ${modifier}` : ''}" type="button" data-creative-index="${index}" aria-label="View ${work.title} full size"><span class="creative-image-frame"><img src="${work.image}" alt="${work.title} — ${work.category}" loading="lazy"></span><span class="creative-card-caption"><strong>${work.title}</strong><span>${work.category}</span></span></button>`;
 }
 
-
-// Change theme
-
-function toggleTheme() {
-  const currentTheme =
-    root.dataset.theme === 'light'
-      ? 'light'
-      : 'dark';
-
-  const nextTheme =
-    currentTheme === 'dark'
-      ? 'light'
-      : 'dark';
-
-  root.dataset.theme = nextTheme;
-
-  try {
-    localStorage.setItem(
-      THEME_STORAGE_KEY,
-      nextTheme
-    );
-
-  } catch (error) {
-    console.warn(
-      'Theme preference could not be saved.',
-      error
-    );
-  }
-
-  syncThemeButton();
+function bindCreativeCards(scope) {
+  scope?.querySelectorAll('[data-creative-index]').forEach(card => card.addEventListener('click', () => openCreativeLightbox(Number(card.dataset.creativeIndex))));
 }
 
+function renderCreativeHighlights() {
+  if (!creativeHighlightStack) return;
+  creativeHighlightStack.innerHTML = creativeHighlights.map((work, index) => `<article class="creative-highlight creative-highlight-${index + 1}">${creativeCardMarkup(work, creativeWorks.indexOf(work), 'creative-highlight-card')}</article>`).join('');
+  bindCreativeCards(creativeHighlightStack);
+}
 
-// Initialize theme
+function renderCreativeGallery() {
+  if (!creativeGallery) return;
+  const filtered = creativeWorks.filter(work => creativeFilter === 'All works' || work.category === creativeFilter);
+  const visible = creativeShowAll ? filtered : filtered.slice(0, 6);
+  creativeGallery.innerHTML = visible.length ? visible.map(work => `<article class="creative-item">${creativeCardMarkup(work, creativeWorks.indexOf(work))}</article>`).join('') : '<p class="creative-empty">Additional samples are being held for review before publication.</p>';
+  if (creativeViewAll) {
+    creativeViewAll.textContent = creativeShowAll ? (filtered.length <= 6 ? 'All Approved Works Shown' : 'Show Featured Works') : 'View All Creative Works';
+    creativeViewAll.setAttribute('aria-expanded', String(creativeShowAll));
+  }
+  bindCreativeCards(creativeGallery);
+}
 
-loadSavedTheme();
+function renderCreativeFilters() {
+  if (!creativeFilters) return;
+  creativeFilters.innerHTML = creativeCategories.map(category => {
+    const count = category === 'All works' ? creativeWorks.length : creativeWorks.filter(work => work.category === category).length;
+    return `<button class="creative-filter${category === creativeFilter ? ' is-active' : ''}" type="button" data-creative-filter="${category}" aria-pressed="${category === creativeFilter}"${count ? '' : ' disabled'}>${category}${count ? ` <span aria-hidden="true">${count}</span>` : ''}</button>`;
+  }).join('');
+  creativeFilters.querySelectorAll('[data-creative-filter]').forEach(button => button.addEventListener('click', () => { creativeFilter = button.dataset.creativeFilter; creativeShowAll = false; renderCreativeFilters(); renderCreativeGallery(); }));
+}
 
-syncThemeButton();
+function ensureCreativeLightbox() {
+  if (creativeLightbox) return creativeLightbox;
+  creativeLightbox = document.createElement('dialog');
+  creativeLightbox.className = 'creative-lightbox';
+  creativeLightbox.setAttribute('aria-labelledby', 'creative-lightbox-title');
+  creativeLightbox.innerHTML = '<div class="creative-lightbox-inner"><button class="creative-lightbox-close" type="button" aria-label="Close image viewer">×</button><p class="creative-lightbox-meta"><span id="creative-lightbox-counter"></span></p><h2 id="creative-lightbox-title"></h2><button class="creative-lightbox-prev" type="button" aria-label="Previous creative work">←</button><img class="creative-lightbox-image" alt=""><button class="creative-lightbox-next" type="button" aria-label="Next creative work">→</button></div>';
+  document.body.append(creativeLightbox);
+  creativeLightbox.querySelector('.creative-lightbox-close').addEventListener('click', () => creativeLightbox.close());
+  creativeLightbox.querySelector('.creative-lightbox-prev').addEventListener('click', () => updateCreativeLightbox(-1));
+  creativeLightbox.querySelector('.creative-lightbox-next').addEventListener('click', () => updateCreativeLightbox(1));
+  creativeLightbox.addEventListener('keydown', event => {
+    if (event.key === 'Escape') creativeLightbox.close();
+    if (event.key === 'ArrowLeft') updateCreativeLightbox(-1);
+    if (event.key === 'ArrowRight') updateCreativeLightbox(1);
+  });
+  let touchStartX = 0;
+  creativeLightbox.addEventListener('touchstart', event => { touchStartX = event.changedTouches[0].screenX; }, { passive: true });
+  creativeLightbox.addEventListener('touchend', event => { const distance = event.changedTouches[0].screenX - touchStartX; if (Math.abs(distance) > 45) updateCreativeLightbox(distance < 0 ? 1 : -1); }, { passive: true });
+  creativeLightbox.addEventListener('click', event => { if (event.target === creativeLightbox) creativeLightbox.close(); });
+  return creativeLightbox;
+}
 
-themeToggle?.addEventListener(
-  'click',
-  toggleTheme
-);
+function updateCreativeLightbox(direction = 0) {
+  creativeLightboxIndex = (creativeLightboxIndex + direction + creativeWorks.length) % creativeWorks.length;
+  const work = creativeWorks[creativeLightboxIndex];
+  const dialog = ensureCreativeLightbox();
+  dialog.querySelector('#creative-lightbox-title').textContent = work.title;
+  dialog.querySelector('#creative-lightbox-counter').textContent = `${creativeLightboxIndex + 1} / ${creativeWorks.length} · ${work.category}`;
+  const image = dialog.querySelector('.creative-lightbox-image');
+  image.src = work.image;
+  image.alt = `${work.title} — ${work.category}`;
+}
 
+function openCreativeLightbox(index) {
+  creativeLightboxIndex = index;
+  const dialog = ensureCreativeLightbox();
+  updateCreativeLightbox();
+  dialog.showModal();
+}
 
-/* ==============================================
-   MOBILE NAVIGATION
-   ============================================== */
+creativeViewAll?.addEventListener('click', () => { creativeShowAll = !creativeShowAll; renderCreativeGallery(); });
+renderCreativeFilters();
+renderCreativeGallery();
+renderCreativeHighlights();
 
-const menuButton = $('#menu-toggle');
-
-const nav = $('#primary-nav');
-
+const menuButton = document.querySelector('#menu-toggle');
+const navigation = document.querySelector('#primary-nav');
+const mobileQuery = window.matchMedia('(max-width: 991.98px)');
 
 function closeMenu() {
-  if (!nav || !menuButton) return;
-
-  const returnFocus = nav.contains(document.activeElement);
-  nav.classList.remove('is-open');
-  if (returnFocus && !desktopMedia.matches) menuButton.focus();
-
-  menuButton.classList.remove('is-open');
-
-  menuButton.setAttribute(
-    'aria-expanded',
-    'false'
-  );
-
-  menuButton.setAttribute(
-    'aria-label',
-    'Open navigation menu'
-  );
+  if (!navigation || !menuButton) return;
+  navigation.classList.remove('show');
+  menuButton.setAttribute('aria-expanded', 'false');
+  menuButton.setAttribute('aria-label', 'Open navigation menu');
 }
-
 
 function toggleMenu() {
-  if (!nav || !menuButton) return;
-
-  const shouldOpen =
-    !nav.classList.contains('is-open');
-
-  nav.classList.toggle(
-    'is-open',
-    shouldOpen
-  );
-
-  menuButton.classList.toggle(
-    'is-open',
-    shouldOpen
-  );
-
-  menuButton.setAttribute(
-    'aria-expanded',
-    String(shouldOpen)
-  );
-
-  menuButton.setAttribute(
-    'aria-label',
-    shouldOpen
-      ? 'Close navigation menu'
-      : 'Open navigation menu'
-  );
+  if (!navigation || !menuButton) return;
+  const isOpen = navigation.classList.toggle('show');
+  menuButton.setAttribute('aria-expanded', String(isOpen));
+  menuButton.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
 }
 
+menuButton?.addEventListener('click', toggleMenu);
+navigation?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+document.addEventListener('keydown', event => { if (event.key === 'Escape') { closeMenu(); closeCertificateDialog(); } });
+document.addEventListener('click', event => {
+  if (mobileQuery.matches && navigation?.classList.contains('show') &&
+      !navigation.contains(event.target) && !menuButton?.contains(event.target)) closeMenu();
+});
+mobileQuery.addEventListener?.('change', event => { if (!event.matches) closeMenu(); });
 
-// Menu button click
-
-menuButton?.addEventListener(
-  'click',
-  toggleMenu
-);
-
-
-// Close menu after clicking navigation link
-
-$$('#primary-nav a').forEach((link) => {
-  link.addEventListener(
-    'click',
-    closeMenu
-  );
+// Scroll-triggered section and component reveals. Content remains visible when JS is unavailable.
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const revealItems = [...document.querySelectorAll('.content-section, .project-entry, .skill-group, .certificate-entry')];
+revealItems.forEach((item, index) => {
+  item.classList.add('reveal');
+  item.style.setProperty('--reveal-delay', `${Math.min((index % 4) * 45, 135)}ms`);
 });
 
-
-// Close menu when Escape is pressed
-
-document.addEventListener(
-  'keydown',
-  (event) => {
-    if (event.key === 'Escape') {
-      closeMenu();
-    }
-  }
-);
-
-
-// Close menu when clicking outside
-
-document.addEventListener(
-  'click',
-  (event) => {
-    if (!nav || !menuButton) return;
-
-    const clickedInsideMenu =
-      nav.contains(event.target);
-
-    const clickedMenuButton =
-      menuButton.contains(event.target);
-
-    if (
-      !clickedInsideMenu &&
-      !clickedMenuButton
-    ) {
-      closeMenu();
-    }
-  }
-);
-
-
-// Close menu when switching to desktop layout
-
-const desktopMedia = window.matchMedia(
-  '(min-width: 681px)'
-);
-
-function handleDesktopChange(event) {
-  if (event.matches) {
-    closeMenu();
-  }
-}
-
-if (desktopMedia.addEventListener) {
-  desktopMedia.addEventListener(
-    'change',
-    handleDesktopChange
-  );
-} else if (desktopMedia.addListener) {
-  desktopMedia.addListener(
-    handleDesktopChange
-  );
-}
-
-
-/* ==============================================
-   SCROLL PROGRESS INDICATOR
-   ============================================== */
-
-const progress = $('#scroll-progress');
-
-let scrollTicking = false;
-
-
-function updateProgress() {
-  const documentHeight =
-    document.documentElement.scrollHeight;
-
-  const windowHeight =
-    window.innerHeight;
-
-  const maxScroll =
-    documentHeight - windowHeight;
-
-  let percentage = 0;
-
-  if (maxScroll > 0) {
-    percentage =
-      (window.scrollY / maxScroll) * 100;
-  }
-
-  percentage = Math.min(
-    100,
-    Math.max(0, percentage)
-  );
-
-  if (progress) {
-    progress.style.transform =
-      `scaleX(${percentage / 100})`;
-  }
-
-  scrollTicking = false;
-}
-
-
-function requestProgressUpdate() {
-  if (scrollTicking) return;
-
-  scrollTicking = true;
-
-  requestAnimationFrame(
-    updateProgress
-  );
-}
-
-
-window.addEventListener(
-  'scroll',
-  requestProgressUpdate,
-  { passive: true }
-);
-
-window.addEventListener(
-  'resize',
-  requestProgressUpdate
-);
-
-updateProgress();
-
-// Keep navigation aligned with the section currently being read.
-if ('IntersectionObserver' in window) {
-  const sectionObserver = new IntersectionObserver((entries) => {
-    const visible = entries.filter(entry => entry.isIntersecting)
-      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if (!visible) return;
-    $$('#primary-nav a').forEach(link => {
-      if (link.getAttribute('href') === `#${visible.target.id}`) {
-        link.setAttribute('aria-current', 'location');
-      } else {
-        link.removeAttribute('aria-current');
-      }
-    });
-  }, { rootMargin: '-15% 0px -55% 0px', threshold: [0, .1, .5] });
-  $$('main section[id]').forEach(section => sectionObserver.observe(section));
-}
-
-
-/* ==============================================
-   SECTION REVEAL
-   ============================================== */
-
-const revealItems = $$('.reveal');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-let revealObserver = null;
-
-function showAllSections() {
-  revealObserver?.disconnect();
-  root.classList.remove('motion-ready');
+function showAllReveals() {
   revealItems.forEach(item => item.classList.add('is-visible'));
 }
 
-function initializeReveals() {
-  if (reducedMotion.matches || !('IntersectionObserver' in window)) {
-    showAllSections();
-    return;
-  }
-  revealObserver?.disconnect();
-  // Only stagger siblings: section headings and separate groups start promptly.
-  const groups = new Map();
-  revealItems.forEach(item => {
-    const index = groups.get(item.parentElement) || 0;
-    item.style.setProperty('--reveal-delay', `${Math.min(index * 80, 240)}ms`);
-    groups.set(item.parentElement, index + 1);
-  });
-  revealObserver = new IntersectionObserver(entries => {
+if (reducedMotion.matches || !('IntersectionObserver' in window)) {
+  showAllReveals();
+} else {
+  const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-      if (!entry.isIntersecting || entry.target.hidden) return;
-      entry.target.classList.add('is-visible');
-      revealObserver.unobserve(entry.target);
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
     });
-  }, { rootMargin: '0px 0px -24px 0px', threshold: 0.04 });
-  revealItems.filter(item => !item.classList.contains('is-visible'))
-    .forEach(item => revealObserver.observe(item));
-  root.classList.add('motion-ready');
+  }, { threshold: 0.08, rootMargin: '0px 0px -32px' });
+  revealItems.forEach(item => revealObserver.observe(item));
 }
-initializeReveals();
 
-// Keyboard navigation must never land on an invisible reveal.
-document.addEventListener('focusin', event => {
-  const item = event.target.closest('.reveal');
-  if (item) {
-    item.classList.add('is-visible');
-    revealObserver?.unobserve(item);
-  }
-});
-
-const motionToggle = $('#motion-toggle');
-let ambientPaused = false;
-try { ambientPaused = localStorage.getItem('lj-motion-paused') === 'true'; }
-catch { /* Motion controls work without browser storage. */ }
-function syncAmbientMotion() {
-  root.classList.toggle('ambient-paused', ambientPaused || reducedMotion.matches);
-  if (!motionToggle) return;
-  motionToggle.hidden = reducedMotion.matches;
-  motionToggle.setAttribute('aria-pressed', String(ambientPaused));
-  motionToggle.textContent = ambientPaused ? 'Resume background motion' : 'Pause background motion';
-}
-motionToggle?.addEventListener('click', () => {
-  ambientPaused = !ambientPaused;
-  try { localStorage.setItem('lj-motion-paused', String(ambientPaused)); }
-  catch { /* Storage is optional. */ }
-  syncAmbientMotion();
-});
-syncAmbientMotion();
-function handleMotionPreference() {
-  initializeReveals();
-  syncAmbientMotion();
-}
-if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', handleMotionPreference);
-else reducedMotion.addListener?.(handleMotionPreference);
-
-// Stop ambient animation while the hero or browser tab is out of view.
-let heroInView = true;
-function syncAmbientVisibility() {
-  root.classList.toggle('ambient-hidden', document.hidden || !heroInView);
-}
-document.addEventListener('visibilitychange', syncAmbientVisibility);
+// Keep the navigation aligned with the section currently in view.
+const navLinks = [...document.querySelectorAll('.nav-link[href^="#"]')];
 if ('IntersectionObserver' in window) {
-  const heroObserver = new IntersectionObserver(entries => {
-    heroInView = entries[0].isIntersecting;
-    syncAmbientVisibility();
-  });
-  const hero = $('.hero');
-  if (hero) heroObserver.observe(hero);
-}
-syncAmbientVisibility();
-
-/* ==============================================
-   INTERACTIVE PROJECT FILTERS
-   ============================================== */
-
-const filters = $$('.filter-btn');
-
-const cards = $$('.project-card');
-
-
-function filterProjects(category) {
-  // Update active button
-
-  filters.forEach((button) => {
-    const isActive =
-      button.dataset.filter === category;
-
-    button.classList.toggle(
-      'active',
-      isActive
-    );
-
-    button.setAttribute(
-      'aria-pressed',
-      String(isActive)
-    );
-  });
-
-  // Filter project cards
-
-  cards.forEach((card) => {
-    const shouldShow =
-      category === 'all' ||
-      card.dataset.category === category;
-
-    card.hidden = !shouldShow;
-    // Filter results appear immediately, without a delayed invisible click target.
-    if (shouldShow) {
-      card.classList.add('is-visible');
-      revealObserver?.unobserve(card);
-    }
-  });
+  const sectionObserver = new IntersectionObserver(entries => {
+    const current = entries.filter(entry => entry.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (!current) return;
+    navLinks.forEach(link => {
+      const active = link.getAttribute('href') === `#${current.target.id}`;
+      link.classList.toggle('is-current', active);
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }, { threshold: [0.1, 0.4], rootMargin: '-20% 0px -60% 0px' });
+  document.querySelectorAll('main section[id]').forEach(section => sectionObserver.observe(section));
 }
 
+// Project filters are additive enhancement; without JS all projects remain visible.
+const projectCards = [...document.querySelectorAll('#projects article')];
+const projectCategories = ['community', 'management', 'management', 'assessment'];
+projectCards.forEach((card, index) => { card.dataset.category = projectCategories[index] || 'other'; });
 
-filters.forEach((button) => {
-  button.addEventListener(
-    'click',
-    () => {
-      filterProjects(
-        button.dataset.filter
-      );
-    }
-  );
+const attendifyScreenshot = document.querySelector('[data-screenshot-slot="attendify"]');
+if (attendifyScreenshot) {
+  const attendifyImageLink = document.createElement('a');
+  attendifyImageLink.className = 'project-media project-media-image';
+  attendifyImageLink.href = 'assets/projects/attendify.png';
+  attendifyImageLink.target = '_blank';
+  attendifyImageLink.rel = 'noopener noreferrer';
+  attendifyImageLink.innerHTML = '<img src="assets/projects/attendify.png" alt="Attendify attendance monitoring system interface" loading="lazy"><span class="visually-hidden">Open the full-size Attendify project image</span>';
+  attendifyScreenshot.replaceWith(attendifyImageLink);
+}
+
+const visitflowScreenshot = document.querySelector('[data-screenshot-slot="visitflow"]');
+if (visitflowScreenshot) {
+  const visitflowImageLink = document.createElement('a');
+  visitflowImageLink.className = 'project-media project-media-image';
+  visitflowImageLink.href = 'assets/projects/VisitFlow.png';
+  visitflowImageLink.target = '_blank';
+  visitflowImageLink.rel = 'noopener noreferrer';
+  visitflowImageLink.innerHTML = '<img src="assets/projects/VisitFlow.png" alt="VisitFlow visitor management system interface" loading="lazy"><span class="visually-hidden">Open the full-size VisitFlow project image</span>';
+  visitflowScreenshot.replaceWith(visitflowImageLink);
+}
+
+const bigFiveScreenshot = document.querySelector('[data-screenshot-slot="big-five"]');
+if (bigFiveScreenshot) {
+  const bigFiveImageLink = document.createElement('a');
+  bigFiveImageLink.className = 'project-media project-media-image';
+  bigFiveImageLink.href = 'assets/projects/BigFivePT.png';
+  bigFiveImageLink.target = '_blank';
+  bigFiveImageLink.rel = 'noopener noreferrer';
+  bigFiveImageLink.innerHTML = '<img src="assets/projects/BigFivePT.png" alt="Big Five Personality Test interface" loading="lazy"><span class="visually-hidden">Open the full-size Big Five Personality Test project image</span>';
+  bigFiveScreenshot.replaceWith(bigFiveImageLink);
+}
+
+const isLocalPortfolio = window.location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
+const attendifyCard = projectCards.find(card => card.querySelector('h3')?.textContent.trim() === 'Attendify');
+const attendifyDetails = attendifyCard?.querySelector('.project-details');
+if (attendifyDetails && !attendifyCard.querySelector('[data-project-live-demo="attendify"]')) {
+  const actions = document.createElement('div');
+  actions.className = 'project-actions';
+  attendifyDetails.replaceWith(actions);
+  actions.append(attendifyDetails);
+  actions.insertAdjacentHTML('beforeend', '<button class="button button-secondary project-live-demo" type="button" data-project-live-demo="attendify" data-local-url="http://127.0.0.1:8002/login" data-public-url="" aria-describedby="attendify-demo-status" disabled>Live Demo <span aria-hidden="true">↗</span></button><span class="project-live-demo-note" id="attendify-demo-status">Public demo URL pending verification.</span>');
+}
+
+const attendifyDemoButton = attendifyCard?.querySelector('[data-project-live-demo="attendify"]');
+if (attendifyDemoButton) {
+  attendifyDemoButton.dataset.localUrl = 'https://attendify-psi-two.vercel.app';
+  attendifyDemoButton.dataset.publicUrl = 'https://attendify-psi-two.vercel.app';
+}
+
+const visitflowCard = projectCards.find(card => card.querySelector('h3')?.textContent.trim() === 'VisitFlow');
+const visitflowDetails = visitflowCard?.querySelector('.project-details');
+if (visitflowDetails && !visitflowCard.querySelector('[data-project-live-demo="visitflow"]')) {
+  const actions = document.createElement('div');
+  actions.className = 'project-actions';
+  visitflowDetails.replaceWith(actions);
+  actions.append(visitflowDetails);
+  actions.insertAdjacentHTML('beforeend', '<button class="button button-secondary project-live-demo" type="button" data-project-live-demo="visitflow" data-local-url="http://127.0.0.1:8003" data-public-url="" aria-describedby="visitflow-demo-status" disabled>Live Demo <span aria-hidden="true">â†—</span></button><span class="project-live-demo-note" id="visitflow-demo-status">Public demo URL pending verification.</span>');
+}
+
+const visitflowProductionUrl = 'https://visitflow-nine.vercel.app/';
+const visitflowDemoButton = visitflowCard?.querySelector('[data-project-live-demo="visitflow"]');
+if (visitflowDemoButton) {
+  visitflowDemoButton.dataset.localUrl = visitflowProductionUrl;
+  visitflowDemoButton.dataset.publicUrl = visitflowProductionUrl;
+}
+
+const bigFiveCard = projectCards.find(card => card.querySelector('h3')?.textContent.trim() === 'Big Five Personality Test');
+const bigFiveDetails = bigFiveCard?.querySelector('.project-details');
+if (bigFiveDetails && !bigFiveCard.querySelector('[data-project-live-demo="big-five"]')) {
+  const actions = document.createElement('div');
+  actions.className = 'project-actions';
+  bigFiveDetails.replaceWith(actions);
+  actions.append(bigFiveDetails);
+  actions.insertAdjacentHTML('beforeend', '<button class="button button-secondary project-live-demo" type="button" data-project-live-demo="big-five" data-local-url="https://big-five-personality-test-phi.vercel.app" data-public-url="https://big-five-personality-test-phi.vercel.app" aria-describedby="big-five-demo-status" disabled>Live Demo <span aria-hidden="true">&#8599;</span></button><span class="project-live-demo-note" id="big-five-demo-status">Verified production demo · opens in a new tab.</span>');
+}
+
+document.querySelectorAll('[data-project-live-demo]').forEach(demoButton => {
+  const arrow = demoButton.querySelector('span[aria-hidden="true"]');
+  if (arrow) arrow.innerHTML = '&#8599;';
+  const status = document.querySelector(`#${demoButton.getAttribute('aria-describedby')}`);
+  const destination = isLocalPortfolio ? demoButton.dataset.localUrl : demoButton.dataset.publicUrl?.trim();
+  if (destination) {
+    const demoLink = document.createElement('a');
+    demoLink.className = demoButton.className;
+    demoLink.href = destination;
+    demoLink.target = '_blank';
+    demoLink.rel = 'noopener noreferrer';
+    demoLink.innerHTML = demoButton.innerHTML;
+    const demoLinkArrow = demoLink.querySelector('span[aria-hidden="true"]');
+    if (demoLinkArrow) demoLinkArrow.innerHTML = '&#8599;';
+    demoButton.replaceWith(demoLink);
+    if (status && demoButton.dataset.publicUrl === destination) status.textContent = 'Verified production demo - opens in a new tab.';
+    if (status) status.textContent = 'Local demo · opens in a new tab.';
+  } else if (status) {
+    status.textContent = 'Public demo URL pending verification.';
+  }
 });
 
+const bigFiveDemoStatus = document.querySelector('#big-five-demo-status');
+if (bigFiveDemoStatus) bigFiveDemoStatus.textContent = 'Verified production demo - opens in a new tab.';
+const visitflowDemoStatus = document.querySelector('#visitflow-demo-status');
+if (visitflowDemoStatus) visitflowDemoStatus.textContent = 'Verified production demo - opens in a new tab.';
+const attendifyDemoStatus = document.querySelector('#attendify-demo-status');
+if (attendifyDemoStatus) attendifyDemoStatus.textContent = 'Public read-only demo - opens in a new tab.';
 
-/* ==============================================
-   PROJECT DETAILS DIALOG
-   ============================================== */
-
-const dialog = $('#project-dialog');
-
-const dialogSource = $('#dialog-source');
-const dialogDemo = $('#dialog-demo');
-
-// Production demos must use HTTPS; local and private-network addresses stay hidden.
-function productionDemoUrl(value) {
-  if (typeof value !== 'string') return null;
-  try {
-    const url = new URL(value);
-    const host = url.hostname.toLowerCase();
-    if (url.protocol !== 'https:' || url.username || url.password ||
-        !host.includes('.') || host.includes(':') ||
-        /^(localhost|127\.|0\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host) ||
-        /\.(localhost|local|internal|test|invalid|example)$/.test(host)) return null;
-    return url.href;
-  } catch { return null; }
-}
-
-function syncDemoLink(link, value) {
-  if (!link) return;
-  const url = productionDemoUrl(value);
-  link.hidden = !url;
-  if (url) link.href = url;
-  else link.removeAttribute('href');
-}
-
-$$('[data-project-demo]').forEach(link => {
-  syncDemoLink(link, PROJECTS[link.dataset.projectDemo]?.demo);
-});
-
-const dialogClose = $('#dialog-close');
-
-
-function openProjectDialog(projectKey) {
-  const project = PROJECTS[projectKey];
-
-  if (!project || !dialog) return;
-
-  const kicker = $('#dialog-kicker');
-
-  const title = $('#dialog-title');
-
-  const description = $('#dialog-description');
-
-  const chips = $('#dialog-tech');
-
-
-  // Set project information
-
-  if (kicker) {
-    kicker.textContent = project.kicker;
-  }
-
-  if (title) {
-    title.textContent = project.title;
-  }
-
-  if (description) {
-    description.textContent =
-      project.description;
-  }
-
-
-  // Render technologies
-
-  if (chips) {
-    const techElements =
-      project.tech.map((technology) => {
-        const span =
-          document.createElement('span');
-
-        span.textContent = technology;
-
-        return span;
-      });
-
-    chips.replaceChildren(
-      ...techElements
-    );
-  }
-
-
-  // Only show source link if it exists
-
-  if (dialogSource) {
-    if (project.source) {
-      dialogSource.href =
-        project.source;
-
-      dialogSource.hidden = false;
+document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
+  const filter = button.dataset.filter;
+  window.clearTimeout(window.projectFilterTimer);
+  document.querySelectorAll('[data-filter]').forEach(item => {
+    const active = item === button;
+    item.classList.toggle('is-active', active);
+    item.setAttribute('aria-pressed', String(active));
+  });
+  const cardsToHide = [];
+  projectCards.forEach(card => {
+    const show = filter === 'all' || card.dataset.category === filter;
+    if (show) {
+      card.hidden = false;
+      requestAnimationFrame(() => card.classList.remove('is-filtered'));
     } else {
-      dialogSource.hidden = true;
-
-      dialogSource.removeAttribute(
-        'href'
-      );
+      card.classList.add('is-filtered');
+      cardsToHide.push(card);
     }
-  }
+  });
+  window.projectFilterTimer = window.setTimeout(() => cardsToHide.forEach(card => { card.hidden = true; }), 220);
+}));
 
-
-  syncDemoLink(dialogDemo, project.demo);
-
-  // Open native modal dialog
-
-  if (
-    typeof dialog.showModal === 'function' &&
-    !dialog.open
-  ) {
-    dialog.showModal();
-
-    document.body.classList.add(
-      'modal-open'
-    );
-  }
-}
-
-
-$$('[data-project]').forEach((button) => {
-  button.addEventListener(
-    'click',
-    () => {
-      openProjectDialog(
-        button.dataset.project
-      );
-    }
-  );
+// Add keyboard-friendly labels/tooltips to technology marks without duplicating visible copy.
+document.querySelectorAll('#skills .skill-tile').forEach(item => {
+  const label = item.querySelector('.skill-label')?.textContent.trim() || item.textContent.trim();
+  item.dataset.tooltip = label;
+  item.title = label;
+  item.setAttribute('aria-label', label);
+  item.tabIndex = 0;
 });
 
-
-function closeDialog() {
-  if (dialog?.open) {
-    dialog.close();
-  }
-}
-
-
-dialogClose?.addEventListener(
-  'click',
-  closeDialog
-);
-
-
-// Remove body lock when dialog closes
-
-dialog?.addEventListener(
-  'close',
-  () => {
-    document.body.classList.remove(
-      'modal-open'
-    );
-  }
-);
-
-
-// Close dialog when clicking on backdrop
-
-dialog?.addEventListener(
-  'click',
-  (event) => {
-    const bounds = dialog.getBoundingClientRect();
-    if (event.target === dialog && (
-      event.clientX < bounds.left || event.clientX > bounds.right ||
-      event.clientY < bounds.top || event.clientY > bounds.bottom
-    )) {
-      closeDialog();
-    }
-  }
-);
-
-
-/* ==============================================
-   TOAST NOTIFICATIONS
-   ============================================== */
-
-let toastTimeout = null;
-
-
-function showToast(message, undo) {
-  const toast = $('#toast');
-
-  if (!toast) return;
-
-  toast.textContent = message;
-  if (typeof undo === 'function') {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = 'Undo';
-    button.addEventListener('click', () => {
-      undo();
-      showToast('Change undone.');
-    }, { once: true });
-    toast.appendChild(button);
-  }
-
-  toast.classList.add('visible');
-
-  if (toastTimeout !== null) {
-    clearTimeout(toastTimeout);
-  }
-
-  toastTimeout = setTimeout(
-    () => {
-      toast.classList.remove(
-        'visible'
-      );
-
-      toastTimeout = null;
-    },
-    undo ? 10000 : 4000
-  );
-}
-
-
-/* ==============================================
-   COPY GITHUB USERNAME
-   ============================================== */
-
-const copyGithubButton = $('#copy-github');
-
-const GITHUB_USERNAME = 'eljayyit17-afk';
-
-
-async function copyGithubUsername() {
-  try {
-    if (
-      navigator.clipboard &&
-      window.isSecureContext
-    ) {
-      await navigator.clipboard.writeText(
-        GITHUB_USERNAME
-      );
-
-    } else {
-      // Fallback for older or non-secure browsers.
-
-      const helper =
-        document.createElement('textarea');
-
-      helper.value = GITHUB_USERNAME;
-
-      helper.setAttribute(
-        'readonly',
-        ''
-      );
-
-      helper.style.position = 'fixed';
-
-      helper.style.opacity = '0';
-
-      helper.style.left = '-9999px';
-
-      document.body.appendChild(
-        helper
-      );
-
-      helper.select();
-
-      let copied = false;
-
-      try {
-        copied = document.execCommand(
-          'copy'
-        );
-      } finally {
+// Copy contact email with a small, non-blocking confirmation.
+const emailLink = document.querySelector('.contact-email');
+if (emailLink) {
+  const copyButton = document.createElement('button');
+  copyButton.className = 'copy-email';
+  copyButton.type = 'button';
+  copyButton.textContent = 'Copy email';
+  copyButton.setAttribute('aria-describedby', 'copy-email-status');
+  const status = document.createElement('span');
+  status.className = 'copy-email-status';
+  status.id = 'copy-email-status';
+  status.setAttribute('role', 'status');
+  status.setAttribute('aria-live', 'polite');
+  emailLink.insertAdjacentElement('afterend', copyButton);
+  copyButton.insertAdjacentElement('afterend', status);
+  copyButton.addEventListener('click', async () => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(emailLink.textContent.trim());
+      else {
+        const helper = document.createElement('textarea');
+        helper.value = emailLink.textContent.trim();
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        if (!document.execCommand('copy')) throw new Error('Copy unavailable');
         helper.remove();
       }
-
-      if (!copied) {
-        throw new Error(
-          'Clipboard copy unavailable'
-        );
-      }
-    }
-
-    showToast(
-      'GitHub username copied!'
-    );
-
-  } catch (error) {
-    console.warn(
-      'Copy failed:',
-      error
-    );
-
-    showToast(
-      `GitHub: ${GITHUB_USERNAME}`
-    );
-  }
+      status.textContent = 'Email copied.';
+      window.setTimeout(() => { status.textContent = ''; }, 2500);
+    } catch { status.textContent = 'Copy unavailable — use the email link above.'; }
+  });
 }
 
+// Certificate previews use the supplied PDFs and retain the original links as a fallback.
+let certificateDialog;
+let certificateFrame;
+let certificateTitle;
+function closeCertificateDialog() { if (certificateDialog?.open) certificateDialog.close(); }
+function openCertificateDialog(title, source) {
+  if (!certificateDialog) return;
+  certificateTitle.textContent = title;
+  certificateFrame.src = `${source}#page=1&view=FitH`;
+  certificateDialog.showModal();
+}
 
-copyGithubButton?.addEventListener(
-  'click',
-  copyGithubUsername
-);
+const certificateEntries = [...document.querySelectorAll('.certificate-entry')];
+if (certificateEntries.length) {
+  certificateDialog = document.createElement('dialog');
+  certificateDialog.className = 'certificate-dialog';
+  certificateDialog.setAttribute('aria-labelledby', 'certificate-dialog-title');
+  const inner = document.createElement('div');
+  inner.className = 'certificate-dialog-inner';
+  const closeButton = document.createElement('button');
+  closeButton.className = 'dialog-close';
+  closeButton.type = 'button';
+  closeButton.setAttribute('aria-label', 'Close certificate preview');
+  closeButton.textContent = '×';
+  certificateTitle = document.createElement('h2');
+  certificateTitle.id = 'certificate-dialog-title';
+  certificateFrame = document.createElement('iframe');
+  certificateFrame.title = 'Certificate preview';
+  const originalLink = document.createElement('a');
+  originalLink.className = 'text-link';
+  originalLink.target = '_blank';
+  originalLink.rel = 'noopener noreferrer';
+  originalLink.textContent = 'Open original PDF ↗';
+  inner.append(closeButton, certificateTitle, certificateFrame, originalLink);
+  certificateDialog.append(inner);
+  document.body.append(certificateDialog);
+  closeButton.addEventListener('click', closeCertificateDialog);
+  certificateDialog.addEventListener('click', event => { if (event.target === certificateDialog) closeCertificateDialog(); });
+  certificateEntries.forEach(entry => {
+    const link = entry.querySelector('a[href$=".pdf"]');
+    if (!link) return;
+    const source = link.getAttribute('href');
+    const title = entry.querySelector('h3')?.textContent.trim() || 'Certificate';
+    const preview = document.createElement('div');
+    preview.className = 'certificate-preview';
+    const frame = document.createElement('iframe');
+    frame.src = `${source}#page=1&view=FitH`;
+    frame.title = `${title} preview`;
+    frame.loading = 'lazy';
+    preview.append(frame);
+    entry.prepend(preview);
+    const previewButton = document.createElement('button');
+    previewButton.className = 'certificate-preview-button';
+    previewButton.type = 'button';
+    previewButton.textContent = 'View larger preview';
+    previewButton.addEventListener('click', () => {
+      originalLink.href = source;
+      openCertificateDialog(title, source);
+    });
+    link.insertAdjacentElement('beforebegin', previewButton);
+  });
+}
 
+// The existing footer link becomes a subtle back-to-top control after scrolling.
+const backToTop = document.querySelector('.site-footer .text-link');
+backToTop?.classList.add('back-to-top');
+window.addEventListener('scroll', () => backToTop?.classList.toggle('is-visible', window.scrollY > 600), { passive: true });
 
-/* ==============================================
-   CV VIEW AND DOWNLOAD
-   ============================================== */
+// Featured project rail: manual, keyboard-friendly, and paused outside the viewport.
+const carousel = document.querySelector('.project-carousel');
+const carouselTrack = document.querySelector('.project-track');
+const carouselCards = [...document.querySelectorAll('.project-track > article')];
+const carouselStatus = document.querySelector('.carousel-status');
+const carouselDots = document.querySelector('.carousel-dots');
+let carouselIndex = 0;
+if (carouselDots) {
+  carouselCards.forEach((card, index) => {
+    const dot = document.createElement('button');
+    dot.className = 'carousel-dot';
+    dot.type = 'button';
+    dot.setAttribute('role', 'tab');
+    dot.setAttribute('aria-label', `Show project ${index + 1}`);
+    dot.addEventListener('click', () => updateCarousel(index));
+    carouselDots.append(dot);
+  });
+}
+function updateCarousel(nextIndex) {
+  if (!carouselCards.length) return;
+  carouselIndex = (nextIndex + carouselCards.length) % carouselCards.length;
+  carouselCards.forEach((card, index) => {
+    const active = index === carouselIndex;
+    card.classList.toggle('is-active', active);
+  });
+  if (carouselTrack && carouselCards[carouselIndex]) {
+    const gap = parseFloat(getComputedStyle(carouselTrack).gap) || 0;
+    const step = carouselCards[carouselIndex].getBoundingClientRect().width + gap;
+    const maxTranslate = Math.max(0, carouselTrack.scrollWidth - carouselTrack.parentElement.clientWidth);
+    carouselTrack.style.transform = `translateX(-${Math.min(carouselIndex * step, maxTranslate)}px)`;
+  }
+  if (carouselStatus) carouselStatus.textContent = `${String(carouselIndex + 1).padStart(2, '0')} / ${String(carouselCards.length).padStart(2, '0')}`;
+  carouselDots?.querySelectorAll('.carousel-dot').forEach((dot, index) => dot.setAttribute('aria-selected', String(index === carouselIndex)));
+}
 
-/*
-  Your index.html already contains:
+// Accessible category tabs are progressive enhancement over the full skill list.
+const skillGroups = [...document.querySelectorAll('.skill-group')];
+const skillTabs = document.querySelector('.skill-tabs');
+const skillContainer = document.querySelector('.skills-groups');
+if (skillTabs && skillContainer) {
+  const categories = [
+    ['development', 'Development'],
+    ['automation', 'Automation'],
+    ['digital', 'Digital & VA'],
+    ['tools', 'Tools']
+  ];
+  skillGroups.forEach((group, index) => group.dataset.skillCategory = index < 3 ? 'development' : index === 3 ? 'automation' : 'tools');
+  const digitalGroup = document.createElement('section');
+  digitalGroup.className = 'skill-group';
+  digitalGroup.dataset.skillCategory = 'digital';
+  digitalGroup.innerHTML = '<h3>Digital &amp; VA</h3><div class="skill-list"><span class="skill-tile"><span class="skill-mark" aria-hidden="true">S</span><span class="skill-label">Slack</span></span><span class="skill-tile"><span class="skill-mark" aria-hidden="true">M</span><span class="skill-label">Meta Business Suite</span></span><span class="skill-tile"><span class="skill-mark" aria-hidden="true">✦</span><span class="skill-label">Email Management</span></span><span class="skill-tile"><span class="skill-mark" aria-hidden="true">D</span><span class="skill-label">Document Organization</span></span><span class="skill-tile"><span class="skill-mark" aria-hidden="true">C</span><span class="skill-label">Digital Content Support</span></span></div>';
+  skillContainer.append(digitalGroup);
+  categories.forEach(([value, label], index) => {
+    const tab = document.createElement('button');
+    tab.className = 'skill-tab';
+    tab.type = 'button';
+    tab.id = `skill-tab-${value}`;
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', 'skills-panel');
+    tab.textContent = label;
+    tab.addEventListener('click', () => {
+      skillContainer.dataset.activeCategory = value;
+      skillTabs.querySelectorAll('.skill-tab').forEach(item => item.setAttribute('aria-selected', String(item === tab)));
+    });
+    tab.addEventListener('keydown', event => {
+      if (!['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
+      event.preventDefault();
+      const next = (index + (event.key === 'ArrowRight' ? 1 : -1) + categories.length) % categories.length;
+      const nextTab = skillTabs.querySelectorAll('.skill-tab')[next];
+      nextTab.focus();
+      nextTab.click();
+    });
+    skillTabs.append(tab);
+    if (index === 0) tab.click();
+  });
+  skillContainer.id = 'skills-panel';
+}
 
-  VIEW CV:
-  <a href="./CV-ITABLE,LOVE%20JOY%202.pdf"
-     target="_blank">
-     View CV
-  </a>
+const motionToggle = document.createElement('button');
+motionToggle.className = 'motion-toggle';
+motionToggle.type = 'button';
+motionToggle.textContent = 'Pause motion';
+motionToggle.setAttribute('aria-pressed', 'false');
+document.querySelector('.intro-supporting-actions')?.append(motionToggle);
+motionToggle.addEventListener('click', () => {
+  const paused = document.documentElement.classList.toggle('motion-paused');
+  motionToggle.textContent = paused ? 'Play motion' : 'Pause motion';
+  motionToggle.setAttribute('aria-pressed', String(paused));
+});
+if (carouselCards.length) {
+  updateCarousel(0);
+  carousel?.querySelectorAll('[data-carousel-direction]').forEach(button => button.addEventListener('click', () => {
+    updateCarousel(carouselIndex + (button.dataset.carouselDirection === 'next' ? 1 : -1));
+  }));
+  carousel?.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight') updateCarousel(carouselIndex + 1);
+    if (event.key === 'ArrowLeft') updateCarousel(carouselIndex - 1);
+  });
+  let touchStartX = 0;
+  carousel?.addEventListener('touchstart', event => { touchStartX = event.changedTouches[0].clientX; }, { passive: true });
+  carousel?.addEventListener('touchend', event => {
+    const distance = event.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(distance) > 45) updateCarousel(carouselIndex + (distance < 0 ? 1 : -1));
+  }, { passive: true });
+  window.addEventListener('resize', () => updateCarousel(carouselIndex));
+}
 
-  DOWNLOAD CV:
-  <a href="./CV-ITABLE,LOVE%20JOY%202.pdf"
-     download="CV-ITABLE,LOVE JOY 2.pdf">
-     Download CV
-  </a>
-
-  No JavaScript fetch() is needed.
-
-  The PDF must be in the same folder
-  as index.html on the deployed website.
-
-  Keeping downloads as regular links
-  avoids the previous "Failed to fetch"
-  issue caused by local file restrictions.
-
-*/
-
-
-/* ==============================================
-   INITIALIZATION COMPLETE
-   ============================================== */
-
-console.info(
-  'Love Joy Portfolio initialized successfully.'
-);
+// Create only a handful of petals, then pause them when the hero is not visible.
+const sakuraField = document.querySelector('.sakura-field');
+const shouldAnimatePetals = !reducedMotion.matches && sakuraField;
+if (shouldAnimatePetals) {
+  for (let index = 0; index < 7; index += 1) {
+    const petal = document.createElement('span');
+    petal.className = 'sakura-petal';
+    petal.style.left = `${8 + (index * 13) % 88}%`;
+    petal.style.setProperty('--petal-duration', `${11 + (index % 4) * 2}s`);
+    petal.style.setProperty('--petal-delay', `${index * -1.8}s`);
+    petal.style.setProperty('--petal-drift', `${index % 2 ? 4 : -3}rem`);
+    petal.style.background = index % 2 ? 'var(--color-accent-soft)' : 'var(--color-accent)';
+    sakuraField.append(petal);
+  }
+  const petalObserver = new IntersectionObserver(([entry]) => {
+    sakuraField.toggleAttribute('data-paused', !entry.isIntersecting);
+    sakuraField.querySelectorAll('.sakura-petal').forEach(petal => { petal.style.animationPlayState = entry.isIntersecting ? 'running' : 'paused'; });
+  }, { threshold: 0.05 });
+  petalObserver.observe(document.querySelector('.intro-section'));
+  document.addEventListener('visibilitychange', () => {
+    sakuraField.querySelectorAll('.sakura-petal').forEach(petal => { petal.style.animationPlayState = document.hidden ? 'paused' : 'running'; });
+  });
+}

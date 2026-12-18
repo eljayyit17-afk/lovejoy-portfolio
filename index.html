@@ -1,400 +1,150 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
-
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  />
-
-  <meta name="theme-color" content="#100d1c" />
-
-  <meta
-    name="description"
-    content="Love Joy Angeles Itable — web developer building useful, reliable applications. Selected projects, tech stack, and interactive JavaScript demos."
-  />
-
-  <meta
-    property="og:title"
-    content="Love Joy Itable — Web Developer"
-  />
-
-  <meta
-    property="og:description"
-    content="Selected web projects and interactive experiments by Love Joy Angeles Itable."
-  />
-
-  <meta property="og:type" content="website" />
-
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
-
-  <!-- CSS -->
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="mini-systems.css" />
-  <link rel="stylesheet" href="motion.css" />
-
-  <!-- JavaScript -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFAD3">
+  <meta name="description" content="Portfolio of Love Joy Angeles Itable, a frontend-focused developer with full-stack web development experience.">
+  <meta property="og:title" content="Love Joy Itable — Web Developer">
+  <meta property="og:description" content="Selected projects, skills, and experience by Love Joy Angeles Itable.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <link rel="stylesheet" href="styles.css">
   <script defer src="script.js"></script>
-  <script defer src="mini-systems.js"></script>
-
   <title>Love Joy Itable — Web Developer</title>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-
-  <header class="site-header" id="top">
-    <div class="container nav-wrap">
-      <a class="brand" href="#top" aria-label="Love Joy Itable, go to top">
-        <span class="brand-prompt" aria-hidden="true">~/</span><span class="brand-mark">lovejoy<span>.dev</span></span>
-      </a>
-      <nav id="primary-nav" class="nav-links" aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Stack</a>
-        <a href="#mini-systems">Playground</a>
-        <a href="#journey">Timeline</a>
-        <a href="#contact" class="mobile-contact">Contact ↗</a>
-      </nav>
-      <div class="nav-actions">
-        <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch color theme">
-          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 14.5A8.5 8.5 0 0 1 9.5 3.7 8.5 8.5 0 1 0 20.3 14.5Z"/></svg>
-        </button>
-        <a class="nav-cta" href="mailto:itablelove@gmail.com">Let's talk <span aria-hidden="true">↗</span></a>
-        <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Primary navigation">
+      <div class="container">
+        <a class="navbar-brand" href="#top" aria-label="Love Joy Itable, home">Lj<span>.</span></a>
+        <button class="navbar-toggler" id="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Open navigation menu"><span class="navbar-toggler-icon" aria-hidden="true"></span></button>
+        <div class="collapse navbar-collapse" id="primary-nav">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-4">
+            <li class="nav-item"><a class="nav-link" href="#top">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#projects">Work</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+            <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+            <li class="nav-item"><a class="nav-link" href="#certifications">Certifications</a></li>
+            <li class="nav-item"><a class="nav-link nav-contact" href="#contact">Contact</a></li>
+          </ul>
+        </div>
       </div>
-    </div>
+    </nav>
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-heading">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow hero-eyebrow"><span class="terminal-chevron" aria-hidden="true">&gt;</span> HELLO, I'M LOVE JOY <span class="eyebrow-line" aria-hidden="true"></span> WEB DEVELOPER</div>
-          <h1 id="hero-heading">I build for<br/>the <span>real world.</span></h1>
-          <p class="hero-description">I'm <strong>Love Joy Angeles Itable</strong>, a BS Information Technology graduate who turns everyday problems into usable web applications. I work across interfaces, backend logic, and the details in between.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#projects"><span aria-hidden="true">↳</span> Explore projects</a>
-            <a class="button button-outline" href="./CV-ITABLE,LOVE%20JOY%202.pdf" target="_blank" rel="noopener noreferrer">View CV <span aria-hidden="true">↗</span></a>
-            <a class="button button-text cv-download" href="./CV-ITABLE,LOVE%20JOY%202.pdf" download="CV-ITABLE,LOVE JOY 2.pdf">Download CV <span aria-hidden="true">↓</span></a>
+    <section class="intro-section" id="top" aria-labelledby="intro-heading">
+      <div class="sakura-field" aria-hidden="true"></div>
+      <div class="container"><div class="row align-items-end g-5">
+        <div class="col-lg-8">
+          <p class="eyebrow">WEB DEVELOPER · MUNTINLUPA, PH</p>
+          <h1 id="intro-heading">I'm Love Joy<br><em>Itable.</em></h1>
+          <p class="intro-title">Developer &amp; Digital Professional.</p>
+          <p class="intro-copy">Building useful web applications, exploring smarter workflows, and bringing creativity into digital work.</p>
+          <div class="intro-actions"><div class="intro-primary-actions" aria-label="Primary actions"><a class="button button-primary" href="#projects">Explore my work</a><a class="button button-secondary" href="#contact">Get in touch</a></div><div class="intro-secondary-actions" aria-label="Secondary links"><a class="text-link intro-resume" href="./CV-ITABLE,LOVE%20JOY%202.pdf" target="_blank" rel="noopener noreferrer">View résumé <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a><a class="text-link intro-github" href="https://github.com/eljayyit17-afk" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></div><div class="intro-supporting-actions"><p class="intro-availability"><span class="opportunity-dot" aria-hidden="true"></span> Open to opportunities</p></div></div>
+        </div>
+        <div class="col-lg-4"><p class="intro-note">I work across interfaces, backend logic, and the small details that make software easier to use.</p></div>
+      </div></div>
+    </section>
+
+    <section class="content-section section-soft" id="about" aria-labelledby="about-heading">
+      <div class="container"><div class="row g-5"><div class="col-lg-4"><p class="eyebrow">01 / ABOUT</p><h2 id="about-heading">Thoughtful software starts with understanding people.</h2></div><div class="col-lg-7 offset-lg-1 about-copy"><p class="lead">I enjoy making interfaces feel clear, building useful backend features, and working through the technical details that improve an experience.</p><p>I graduated with a BS in Information Technology from Rizal Technological University. My internship at Magellan Solutions and my e-Kalinga capstone gave me experience with Laravel web systems, record management, workflow improvements, debugging, and feature development.</p><p>My interests are frontend development, full-stack web applications, and learning how thoughtful automation can make recurring work easier.</p></div></div></div>
+    </section>
+
+    <section class="content-section" id="skills" aria-labelledby="skills-heading">
+      <div class="container"><div class="section-heading row g-4 align-items-end"><div class="col-md-7"><p class="eyebrow">02 / TECHNICAL SKILLS</p><h2 id="skills-heading">A practical toolkit, still growing.</h2></div><div class="col-md-5"><p class="section-intro">Grouped by where I use them today and what I am actively exploring next.</p></div></div>
+        <div class="skill-tabs" role="tablist" aria-label="Skill categories"></div>
+        <div class="skills-groups">
+          <section class="skill-group" aria-labelledby="skills-web"><h3 id="skills-web">Languages and web</h3><div class="skill-list">
+            <span class="skill-tile" data-tooltip="HTML5"><i class="devicon-html5-plain colored" aria-hidden="true"></i><span class="skill-label">HTML5</span></span>
+            <span class="skill-tile" data-tooltip="CSS3"><i class="devicon-css3-plain colored" aria-hidden="true"></i><span class="skill-label">CSS3</span></span>
+            <span class="skill-tile" data-tooltip="JavaScript"><i class="devicon-javascript-plain colored" aria-hidden="true"></i><span class="skill-label">JavaScript</span></span>
+            <span class="skill-tile" data-tooltip="PHP"><i class="devicon-php-plain colored" aria-hidden="true"></i><span class="skill-label">PHP</span></span>
+            <span class="skill-tile skill-learning" data-tooltip="Python"><i class="devicon-python-plain colored" aria-hidden="true"></i><span class="skill-label">Python</span></span>
+            <span class="skill-tile skill-learning" data-tooltip="Java"><i class="devicon-java-plain colored" aria-hidden="true"></i><span class="skill-label">Java</span></span>
+            <span class="skill-tile skill-learning" data-tooltip="C++"><i class="devicon-cplusplus-plain colored" aria-hidden="true"></i><span class="skill-label">C++</span></span>
+          </div></section>
+          <section class="skill-group" aria-labelledby="skills-frameworks"><h3 id="skills-frameworks">Frameworks and libraries</h3><div class="skill-list">
+            <span class="skill-tile" data-tooltip="Laravel"><i class="devicon-laravel-original colored" aria-hidden="true"></i><span class="skill-label">Laravel</span></span>
+            <span class="skill-tile" data-tooltip="Livewire"><i class="devicon-livewire-plain colored" aria-hidden="true"></i><span class="skill-label">Livewire</span></span>
+            <span class="skill-tile skill-learning" data-tooltip="React.js"><i class="devicon-react-original colored" aria-hidden="true"></i><span class="skill-label">React.js</span></span>
+            <span class="skill-tile" data-tooltip="Bootstrap"><i class="devicon-bootstrap-plain colored" aria-hidden="true"></i><span class="skill-label">Bootstrap</span></span>
+            <span class="skill-tile" data-tooltip="Tailwind CSS"><i class="devicon-tailwindcss-plain colored" aria-hidden="true"></i><span class="skill-label">Tailwind CSS</span></span>
+            <span class="skill-tile" data-tooltip="SCSS"><i class="devicon-sass-original colored" aria-hidden="true"></i><span class="skill-label">SCSS</span></span>
+          </div></section>
+          <section class="skill-group" aria-labelledby="skills-data"><h3 id="skills-data">Databases and tools</h3><div class="skill-list">
+            <span class="skill-tile" data-tooltip="MySQL"><i class="devicon-mysql-original colored" aria-hidden="true"></i><span class="skill-label">MySQL</span></span>
+            <span class="skill-tile" data-tooltip="MariaDB"><i class="devicon-mariadb-original colored" aria-hidden="true"></i><span class="skill-label">MariaDB</span></span>
+            <span class="skill-tile" data-tooltip="PostgreSQL"><i class="devicon-postgresql-plain colored" aria-hidden="true"></i><span class="skill-label">PostgreSQL</span></span>
+            <span class="skill-tile" data-tooltip="phpMyAdmin"><i class="devicon-phpmyadmin-plain colored" aria-hidden="true"></i><span class="skill-label">phpMyAdmin</span></span>
+          </div></section>
+          <section class="skill-group" aria-labelledby="skills-automation"><h3 id="skills-automation">Workflow automation</h3><div class="skill-list">
+            <span class="skill-tile" data-tooltip="n8n"><img src="https://cdn.simpleicons.org/n8n/EA4B71" alt="" loading="lazy"><span class="skill-label">n8n</span></span>
+            <span class="skill-tile" data-tooltip="Workflow Automation"><span class="skill-mark" aria-hidden="true">↗</span><span class="skill-label">Workflow Automation</span></span>
+            <span class="skill-tile" data-tooltip="API Integration"><span class="skill-mark" aria-hidden="true">↗</span><span class="skill-label">API Integration</span></span>
+            <span class="skill-tile" data-tooltip="REST APIs"><span class="skill-mark" aria-hidden="true">↗</span><span class="skill-label">REST APIs</span></span>
+            <span class="skill-tile" data-tooltip="Webhooks"><span class="skill-mark" aria-hidden="true">{ }</span><span class="skill-label">Webhooks</span></span>
+            <span class="skill-tile" data-tooltip="JSON Data Processing"><span class="skill-mark" aria-hidden="true">{ }</span><span class="skill-label">JSON Data Processing</span></span>
+            <span class="skill-tile" data-tooltip="HTTP Requests"><span class="skill-mark" aria-hidden="true">↔</span><span class="skill-label">HTTP Requests</span></span>
+            <span class="skill-tile" data-tooltip="Error Handling"><span class="skill-mark" aria-hidden="true">!</span><span class="skill-label">Error Handling</span></span>
+            <span class="skill-tile" data-tooltip="Workflow Testing and Debugging"><span class="skill-mark" aria-hidden="true">✓</span><span class="skill-label">Workflow Testing and Debugging</span></span>
+            <span class="skill-tile" data-tooltip="Sub-workflows"><span class="skill-mark" aria-hidden="true">↳</span><span class="skill-label">Sub-workflows</span></span>
+            <span class="skill-tile" data-tooltip="AI Agents"><span class="skill-mark" aria-hidden="true">AI</span><span class="skill-label">AI Agents</span></span>
+            <span class="skill-tile" data-tooltip="Model Context Protocol (MCP)"><span class="skill-mark" aria-hidden="true">M</span><span class="skill-label">Model Context Protocol (MCP)</span></span>
+          </div><a class="skill-certificates" href="#certifications">View the four n8n Academy certificates <span aria-hidden="true">↗</span></a><p class="skill-note">Completed n8n Academy training informs this growing automation toolkit.</p></section>
+          <section class="skill-group" aria-labelledby="skills-tools"><h3 id="skills-tools">Developer tools and deployment</h3><div class="skill-list">
+            <span class="skill-tile" data-tooltip="Git"><i class="devicon-git-plain colored" aria-hidden="true"></i><span class="skill-label">Git</span></span>
+            <span class="skill-tile" data-tooltip="GitHub"><i class="devicon-github-original colored" aria-hidden="true"></i><span class="skill-label">GitHub</span></span>
+            <span class="skill-tile" data-tooltip="VS Code"><i class="devicon-vscode-plain colored" aria-hidden="true"></i><span class="skill-label">VS Code</span></span>
+            <span class="skill-tile skill-learning" data-tooltip="Vite"><i class="devicon-vitejs-plain colored" aria-hidden="true"></i><span class="skill-label">Vite</span></span>
+            <span class="skill-tile skill-learning" data-tooltip="Vercel"><img src="https://cdn.simpleicons.org/vercel/000000" alt="" loading="lazy"><span class="skill-label">Vercel</span></span>
+            <span class="skill-tile skill-learning" data-tooltip="Hostinger"><img src="https://cdn.simpleicons.org/hostinger/673DE6" alt="" loading="lazy"><span class="skill-label">Hostinger</span></span>
+          </div></section>
+          <section class="skill-group" aria-labelledby="skills-ai"><h3 id="skills-ai">AI-assisted development</h3><div class="skill-list">
+            <span class="skill-tile skill-learning" data-tooltip="Codex"><span class="skill-mark" aria-hidden="true">AI</span><span class="skill-label">Codex</span></span>
+            <span class="skill-tile skill-learning" data-tooltip="Claude"><span class="skill-mark" aria-hidden="true">C</span><span class="skill-label">Claude</span></span>
+            <span class="skill-tile skill-learning" data-tooltip="GitHub Copilot"><img src="https://cdn.simpleicons.org/githubcopilot/000000" alt="" loading="lazy"><span class="skill-label">GitHub Copilot</span></span>
+          </div><p class="skill-note"><span class="legend hands-on" aria-hidden="true"></span> Hands-on experience <span class="legend learning" aria-hidden="true"></span> Currently learning or exploring</p></section>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section section-soft" id="projects" aria-labelledby="projects-heading">
+      <div class="container"><div class="section-heading row g-4 align-items-end"><div class="col-md-7"><p class="eyebrow">03 / SELECTED PROJECTS</p><h2 id="projects-heading">Work with a practical point of view.</h2></div><div class="col-md-5"><p class="section-intro">Each entry is structured for a future case study, screenshot, and verified deployment link.</p></div></div>
+        <div class="project-filters" role="group" aria-label="Filter projects"><button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All projects</button><button class="filter-button" type="button" data-filter="community" aria-pressed="false">Community</button><button class="filter-button" type="button" data-filter="management" aria-pressed="false">Management</button><button class="filter-button" type="button" data-filter="assessment" aria-pressed="false">Assessment</button></div>
+        <div class="project-carousel" aria-roledescription="carousel" aria-label="Featured projects">
+          <div class="project-track">
+           <article class="col-lg-6"><div class="project-entry h-100"><a class="project-media project-media-image" href="assets/projects/e-kalinga.webp" target="_blank" rel="noopener noreferrer"><img src="assets/projects/e-kalinga.webp" alt="e-Kalinga community services platform interface" loading="eager"><span class="visually-hidden">Open the full-size e-Kalinga project image</span></a><div class="project-meta d-flex justify-content-between gap-3"><span>01 · CAPSTONE</span><span>PRIVATE REPOSITORY</span></div><h3>e-Kalinga</h3><p class="project-type">Community services platform</p><p>A web-based management system developed for Mandaluyong City's Solo Parent Department. It supports registration, applications, annual renewals, member management, appointments, announcements, and administrative reports.</p><div class="project-actions"><details class="project-details"><summary>Case study notes</summary><dl><dt>Problem</dt><dd>Organizing community-service applications, member information, renewals, and appointments.</dd><dt>Solution</dt><dd>A Laravel-based management platform for application workflows and administrative records.</dd><dt>Contribution</dt><dd>BSIT capstone development using Laravel, Blade, Tailwind CSS, and MySQL.</dd><dt>Verified features</dt><dd>Registration, applications, renewals, member management, appointments, announcements, and reports.</dd></dl></details><button class="button button-secondary project-live-demo" type="button" data-project-live-demo="e-kalinga" data-local-url="http://127.0.0.1:8001" aria-describedby="e-kalinga-demo-status" disabled>Live Demo <span aria-hidden="true">↗</span></button><span class="project-live-demo-note" id="e-kalinga-demo-status">Public demo URL pending verification.</span></div><div class="project-tags" aria-label="Technologies used"><span>Laravel</span><span>Blade</span><span>Tailwind CSS</span><span>MySQL</span></div></div></article>
+          <article class="col-lg-6"><div class="project-entry h-100"><div class="project-media project-media-empty" data-screenshot-slot="attendify"><span>Screenshot not supplied</span></div><div class="project-meta d-flex justify-content-between gap-3"><span>02 · WEB SYSTEM</span><span>PUBLIC SOURCE</span></div><h3>Attendify</h3><p class="project-type">Attendance monitoring system</p><p>A full-stack employee attendance and workforce management system with employee accounts, role-based authentication, clock-in and clock-out, schedules, leave tracking, holidays, absences, and attendance reports.</p><details class="project-details"><summary>Case study notes</summary><dl><dt>Problem</dt><dd>Managing attendance, schedules, leave, holidays, and employee records in one system.</dd><dt>Solution</dt><dd>A Laravel and Livewire workforce-management application.</dd><dt>Contribution</dt><dd>Development using Laravel, PHP, Livewire, Tailwind CSS, and MySQL.</dd><dt>Verified features</dt><dd>Employee accounts, authentication, clock-in/out, schedules, leave, holidays, absences, and reports.</dd></dl></details><div class="project-footer d-flex flex-wrap justify-content-between align-items-center gap-3"><div class="project-tags" aria-label="Technologies used"><span>Laravel</span><span>Livewire</span><span>MySQL</span></div><a class="text-link" href="https://github.com/eljayyit17-afk/attendify" target="_blank" rel="noopener noreferrer">View source ↗<span class="visually-hidden"> (opens in a new tab)</span></a></div></div></article>
+          <article class="col-lg-6"><div class="project-entry h-100"><div class="project-media project-media-empty" data-screenshot-slot="visitflow"><span>Screenshot not supplied</span></div><div class="project-meta d-flex justify-content-between gap-3"><span>03 · WEB SYSTEM</span><span>PUBLIC SOURCE</span></div><h3>VisitFlow</h3><p class="project-type">Visitor management system</p><p>A web-based visitor management system with visitor registration, check-in and check-out tracking, an administrative dashboard, visitor records, search, and downloadable reports.</p><details class="project-details"><summary>Case study notes</summary><dl><dt>Problem</dt><dd>Keeping visitor registration and movement records easy to search and report.</dd><dt>Solution</dt><dd>A PHP and MySQL visitor log with an administrative dashboard.</dd><dt>Contribution</dt><dd>Development using Native PHP, MySQL, Bootstrap 5, JavaScript, HTML, and CSS.</dd><dt>Verified features</dt><dd>Registration, check-in/out tracking, dashboard, records, search, and reports.</dd></dl></details><div class="project-footer d-flex flex-wrap justify-content-between align-items-center gap-3"><div class="project-tags" aria-label="Technologies used"><span>Native PHP</span><span>MySQL</span><span>Bootstrap 5</span></div><a class="text-link" href="https://github.com/eljayyit17-afk/visitor-log-system" target="_blank" rel="noopener noreferrer">View source ↗<span class="visually-hidden"> (opens in a new tab)</span></a></div></div></article>
+          <article class="col-lg-6"><div class="project-entry h-100"><div class="project-media project-media-empty" data-screenshot-slot="big-five"><span>Screenshot not supplied</span></div><div class="project-meta d-flex justify-content-between gap-3"><span>04 · ASSESSMENT</span><span>PUBLIC SOURCE</span></div><h3>Big Five Personality Test</h3><p class="project-type">Web-based personality assessment</p><p>An interactive personality assessment project with a questionnaire, automatic scoring, and visual results for five major personality traits.</p><details class="project-details"><summary>Case study notes</summary><dl><dt>Problem</dt><dd>Presenting a personality questionnaire and its results in an approachable interface.</dd><dt>Solution</dt><dd>A focused browser-based assessment with automatic scoring and visual results.</dd><dt>Contribution</dt><dd>Front-end development with HTML, CSS, and JavaScript.</dd><dt>Verified features</dt><dd>Questionnaire, automatic scoring, and visual results for five traits.</dd></dl></details><div class="project-footer d-flex flex-wrap justify-content-between align-items-center gap-3"><div class="project-tags" aria-label="Technologies used"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="text-link" href="https://github.com/eljayyit17-afk/big-five-personality-test" target="_blank" rel="noopener noreferrer">View source ↗<span class="visually-hidden"> (opens in a new tab)</span></a></div></div></article>
           </div>
-          <div class="hero-footnotes"><span><span class="small-status-dot" aria-hidden="true"></span> BASED IN MUNTINLUPA, PH</span><span>SCROLL TO EXPLORE ↓</span><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" hidden>Pause background motion</button></div>
-        </div>
-        <aside class="terminal-window" aria-label="Developer profile terminal">
-          <div class="terminal-topbar"><div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div><span>developer.json</span><span class="terminal-topbar-right">readonly</span></div>
-          <div class="terminal-content" aria-label="Developer information">
-            <div class="code-line"><span class="code-line-no">01</span><span><span class="syntax-faint">{</span></span></div>
-            <div class="code-line"><span class="code-line-no">02</span><span>&nbsp; <span class="syntax-property">"name"</span>: <span class="syntax-string">"Love Joy Itable"</span>,</span></div>
-            <div class="code-line"><span class="code-line-no">03</span><span>&nbsp; <span class="syntax-property">"role"</span>: <span class="syntax-string">"Web Developer"</span>,</span></div>
-            <div class="code-line"><span class="code-line-no">04</span><span>&nbsp; <span class="syntax-property">"education"</span>: <span class="syntax-string">"BSIT · RTU"</span>,</span></div>
-            <div class="code-line"><span class="code-line-no">05</span><span>&nbsp; <span class="syntax-property">"stack"</span>: [</span></div>
-            <div class="code-line"><span class="code-line-no">06</span><span>&nbsp; &nbsp; <span class="syntax-string">"Laravel"</span>, <span class="syntax-string">"JavaScript"</span>,</span></div>
-            <div class="code-line"><span class="code-line-no">07</span><span>&nbsp; &nbsp; <span class="syntax-string">"MySQL"</span>, <span class="syntax-string">"Tailwind"</span></span></div>
-            <div class="code-line"><span class="code-line-no">08</span><span>&nbsp; ],</span></div>
-            <div class="code-line"><span class="code-line-no">09</span><span>&nbsp; <span class="syntax-property">"approach"</span>: <span class="syntax-string">"Build with care"</span></span></div>
-            <div class="code-line"><span class="code-line-no">10</span><span><span class="syntax-faint">}</span></span></div>
+          <div class="carousel-controls">
+            <button class="carousel-button" type="button" data-carousel-direction="previous" aria-label="Previous project">&#8592;</button>
+            <p class="carousel-status" aria-live="polite">01 / 04</p>
+            <div class="carousel-dots" role="tablist" aria-label="Choose a featured project"></div>
+            <button class="carousel-button" type="button" data-carousel-direction="next" aria-label="Next project">&#8594;</button>
           </div>
-          <div class="terminal-footer"><span><span class="terminal-chevron">$</span> portfolio --status</span><span><span class="small-status-dot" aria-hidden="true"></span> ONLINE</span></div>
-        </aside>
-      </div>
-      <div class="hero-bar container" aria-hidden="true"><span>DESIGN / DEVELOP / ITERATE</span><span>001—007</span></div>
-    </section>
-
-    <section class="section about-section" id="about" aria-labelledby="about-heading">
-      <div class="container split-section">
-        <div><p class="section-kicker"><span>01</span> / ABOUT</p><h2 class="section-heading" id="about-heading">More than<br/>the <em>code.</em></h2></div>
-        <div class="about-copy reveal"><p class="about-lead">Thoughtful software starts with understanding the people who use it.</p><p>I enjoy making interfaces that feel clear, building useful backend features, and working through small technical details that improve the experience.</p><p>My internship and e-Kalinga capstone gave me experience developing Laravel applications, managing records, improving workflows, and debugging real web systems.</p><div class="about-facts"><div><span>EDUCATION</span><strong>BSIT · Rizal Technological University</strong></div><div><span>INTERESTS</span><strong>Web apps · UI engineering · Full stack</strong></div></div></div>
-      </div>
-    </section>
-
-    <section class="section projects-section" id="projects" aria-labelledby="projects-heading">
-      <div class="container">
-        <div class="section-head reveal"><div><p class="section-kicker"><span>02</span> / WORK</p><h2 id="projects-heading">Selected <em>projects.</em></h2></div><p>Four projects shaped by real workflows, practical questions, and hands-on development.</p></div>
-        <div class="project-filters reveal" role="group" aria-label="Filter projects">
-          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All <span>04</span></button>
-          <button class="filter-btn" type="button" data-filter="community" aria-pressed="false">Community</button>
-          <button class="filter-btn" type="button" data-filter="management" aria-pressed="false">Management</button>
-          <button class="filter-btn" type="button" data-filter="assessment" aria-pressed="false">Assessment</button>
-        </div>
-        <div class="project-grid" id="project-grid">
-          <article class="project-card project-featured reveal" data-category="community">
-            <div class="project-identity"><p class="project-overline">01 / FEATURED CAPSTONE <span class="project-separator">·</span> 2026</p><h3>e-Kalinga<span class="title-period">.</span></h3><p class="project-category">Community services platform</p><p class="project-description">A web-based management system developed for Mandaluyong City's Solo Parent Department—helping organize applications, renewals, member information, appointments, and administrative reporting.</p><div class="project-tags"><span>Laravel</span><span>PHP</span><span>Tailwind CSS</span><span>MySQL</span></div><button type="button" class="project-more" data-project="ekalinga" aria-label="Read more about e-Kalinga">Read case overview <span aria-hidden="true">↗</span></button></div>
-            <div class="workflow-panel" aria-label="e-Kalinga functional areas"><div class="workflow-title"><span>system / e-kalinga</span><span>FEATURE MAP</span></div><div class="workflow-nodes"><div><span class="node-index">01</span><span>Applications</span><span class="node-route">→</span></div><div><span class="node-index">02</span><span>Member records</span><span class="node-route">→</span></div><div><span class="node-index">03</span><span>Annual renewals</span><span class="node-route">→</span></div><div><span class="node-index">04</span><span>Admin reporting</span><span class="node-route">↗</span></div></div><p>FEATURE AREAS · NOT A LIVE SYSTEM SCREENSHOT</p></div>
-          </article>
-          <article class="project-card reveal project-attendance" data-category="management">
-            <p class="project-overline">02 / WEB SYSTEM</p>
-            <h3>Attendify — Attendance Monitoring System</h3>
-            <p class="project-category">Full-Stack Web Application</p>
-            <p class="project-description">A full-stack employee attendance and workforce management system featuring employee account management, secure role-based authentication, real-time clock-in and clock-out, work schedules, vacation leave (VL), sick leave (SL), absence tracking, holiday management, and attendance reports.</p>
-            <div class="project-tags"><span>Laravel</span><span>PHP</span><span>Livewire</span><span>Tailwind CSS</span><span>MySQL</span></div>
-            <div class="project-actions">
-              <a class="button button-outline" href="https://github.com/eljayyit17-afk/attendify" target="_blank" rel="noopener noreferrer">View Source Code <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
-              <a class="button button-primary" data-project-demo="attendance" target="_blank" rel="noopener noreferrer" hidden>Open Live System <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
-            </div>
-            <button class="project-more" type="button" data-project="attendance" aria-label="Read more about Attendify — Attendance Monitoring System">Read case overview <span aria-hidden="true">↗</span></button>
-          </article>
-          <article class="project-card reveal" data-category="management">
-            <p class="project-overline">03 / WEB SYSTEM</p>
-
-            <h3>VisitFlow — Visitor Log System</h3>
-
-            <p class="project-category">
-              Full-Stack Visitor Management System
-            </p>
-
-            <p class="project-description">
-              A web-based visitor management system developed using
-              Native PHP and MySQL. Features visitor registration,
-              real-time check-in and check-out tracking, a modern
-              administrative dashboard, visitor records, search
-              functionality, and downloadable reports.
-            </p>
-
-            <div class="project-tags">
-              <span>Native PHP</span>
-              <span>MySQL</span>
-              <span>Bootstrap 5</span>
-              <span>JavaScript</span>
-            </div>
-
-            <div class="project-actions">
-              <a
-                class="button button-outline"
-                href="https://github.com/eljayyit17-afk/visitor-log-system"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View Source Code
-                <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span>
-              </a>
-            </div>
-
-            <button
-              class="project-more"
-              type="button"
-              data-project="visitorlog"
-              aria-label="Read more about VisitFlow"
-            >
-              Read case overview
-              <span aria-hidden="true">↗</span>
-            </button>
-          </article>
-
-          
-<article class="project-card reveal" data-category="assessment">
-
-  <p class="project-overline">04 / ASSESSMENT PROJECT</p>
-
-  <h3>Big Five Personality Test</h3>
-
-  <p class="project-category">
-    Web-Based Personality Assessment System
-  </p>
-
-  <p class="project-description">
-    An interactive web-based personality assessment system
-    featuring a questionnaire, automatic scoring, and visual
-    results for five major personality traits.
-  </p>
-
-  <div class="project-tags">
-    <span>HTML</span>
-    <span>CSS</span>
-    <span>JavaScript</span>
-  </div>
-
-  <div class="project-actions">
-    <a
-      class="button button-outline"
-      href="https://github.com/eljayyit17-afk/big-five-personality-test"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      View Source Code
-      <span aria-hidden="true">↗</span>
-      <span class="visually-hidden"> (opens in a new tab)</span>
-    </a>
-  </div>
-
-  <button
-    class="project-more"
-    type="button"
-    data-project="bigfive"
-    aria-label="Read more about Big Five Personality Test"
-  >
-    Read case overview
-    <span aria-hidden="true">↗</span>
-  </button>
-
-</article>
-
         </div>
       </div>
     </section>
 
-    <section class="section skills-section" id="skills" aria-labelledby="skills-heading">
-      <div class="container">
-        <div class="section-head reveal"><div><p class="section-kicker"><span>03</span> / TOOLKIT</p><h2 id="skills-heading">Tools, not <em>trophies.</em></h2></div><p>A focused stack for building responsive interfaces and useful web systems.</p></div>
-        <div class="skills-list reveal">
-          <div class="skill-row"><span class="skill-num">01</span><h3>Frontend</h3><p>HTML · CSS · JavaScript · Tailwind CSS · Bootstrap · SCSS</p></div>
-          <div class="skill-row"><span class="skill-num">02</span><h3>Backend</h3><p>PHP · Laravel · Blade</p></div>
-          <div class="skill-row"><span class="skill-num">03</span><h3>Databases</h3><p>MySQL · MariaDB · PostgreSQL · phpMyAdmin</p></div>
-          <div class="skill-row"><span class="skill-num">04</span><h3>Workflow</h3><p>Git · GitHub · XAMPP · Responsive design</p></div>
-        </div>
-      </div>
-    </section>
+    <section class="content-section" id="experience" aria-labelledby="experience-heading"><div class="container"><div class="row g-5"><div class="col-lg-4"><p class="eyebrow">04 / EXPERIENCE</p><h2 id="experience-heading">Where I've learned.</h2></div><div class="col-lg-7 offset-lg-1 timeline"><div class="timeline-item"><span>2026 · DEGREE</span><div><h3>BS Information Technology</h3><p>Rizal Technological University</p><p>Foundation in programming, software systems, and applied web development.</p></div></div><div class="timeline-item"><span>2026 · CAPSTONE</span><div><h3>e-Kalinga</h3><p>Mandaluyong City Solo Parent Department</p><p>Developed a web platform for application workflows, membership records, renewals, and reporting.</p></div></div><div class="timeline-item"><span>INTERNSHIP</span><div><h3>Web Development Intern</h3><p>Magellan Solutions</p><p>Worked with Laravel web systems, debugging, feature development, and maintenance.</p></div></div></div></div></div></section>
 
-<section aria-labelledby="lab-heading" class="section lab-section" id="mini-systems">
-<div class="container">
-<div class="section-head reveal lab-section-header"><div><div class="section-kicker">04 / WORKING LAB</div><h2 id="lab-heading">Built to <em>actually work.</em></h2></div><p>Three hands-on browser demos, using plain JavaScript and local storage. No sign-in needed.</p></div>
-<div aria-label="Choose a mini system" class="lab-toolbar reveal" role="tablist">
-<button aria-controls="panel-inventory" aria-selected="true" class="lab-tab active" data-demo-tab="inventory" id="tab-inventory" role="tab" tabindex="0" type="button"><span aria-hidden="true" class="lab-tab-symbol">▦</span><span>Inventory tracker</span><small>01</small></button>
-<button aria-controls="panel-tasks" aria-selected="false" class="lab-tab" data-demo-tab="tasks" id="tab-tasks" role="tab" tabindex="-1" type="button"><span aria-hidden="true" class="lab-tab-symbol">☑</span><span>Task manager</span><small>02</small></button>
-<button aria-controls="panel-grades" aria-selected="false" class="lab-tab" data-demo-tab="grades" id="tab-grades" role="tab" tabindex="-1" type="button"><span aria-hidden="true" class="lab-tab-symbol">◈</span><span>Grade calculator</span><small>03</small></button>
-</div>
-<div aria-labelledby="tab-inventory" class="lab-panel" id="panel-inventory" role="tabpanel" tabindex="0">
-<div class="lab-info">
-<div class="lab-info-overline">LOCAL DEMO · 01 / 03</div>
-<div aria-hidden="true" class="lab-info-icon">▦</div>
-<h3>Inventory<br/><em>Tracker.</em></h3>
-<p>Keep track of supplies. Add items, update quantities, and quickly spot products that need restocking.</p>
-<div class="lab-tags"><span>CRUD basics</span><span>Search</span><span>LocalStorage</span></div>
-<details class="lab-code-details"><summary><span>⌘</span> View JavaScript code <span aria-hidden="true">↗</span></summary><div class="lab-code-inner"><div class="lab-code-header"><span>inventory.js · example functions</span><button class="lab-copy" data-copy-snippet="" type="button">Copy code</button></div><pre><code>// Inventory: add a product and adjust its stock
-function addInventoryItem(name, quantity) {
-  const item = {
-    id: makeId(),
-    name: name.trim(),
-    quantity: Number(quantity)
-  };
-  inventory.push(item);
-  saveData('lj-inventory-v1', inventory);
-  renderInventory();
-}
+    <section class="content-section section-soft" id="certifications" aria-labelledby="certifications-heading"><div class="container"><div class="section-heading row g-4 align-items-end"><div class="col-md-7"><p class="eyebrow">05 / CERTIFICATIONS</p><h2 id="certifications-heading">Learning with intention.</h2></div><div class="col-md-5"><p class="section-intro">Completed n8n Academy courses in workflow automation, integrations, AI, and best practices.</p></div></div><div class="row g-4 certificate-gallery"><article class="col-md-6"><div class="certificate-entry h-100"><p class="certificate-date"><time datetime="2026-12-08">December 8, 2026</time></p><h3>Introduction to Agents (AI201)</h3><p>n8n Academy</p><a class="text-link" href="assets/certifications/n8n-ai201.pdf" target="_blank" rel="noopener noreferrer">View certificate ↗<span class="visually-hidden"> (opens in a new tab)</span></a></div></article><article class="col-md-6"><div class="certificate-entry h-100"><p class="certificate-date"><time datetime="2026-12-07">December 7, 2026</time></p><h3>In Practice: AI, Testing &amp; Best Practices (N8N103)</h3><p>n8n Academy</p><a class="text-link" href="assets/certifications/n8n-103.pdf" target="_blank" rel="noopener noreferrer">View certificate ↗<span class="visually-hidden"> (opens in a new tab)</span></a></div></article><article class="col-md-6"><div class="certificate-entry h-100"><p class="certificate-date"><time datetime="2026-12-06">December 6, 2026</time></p><h3>Integrations: APIs &amp; Connected Workflows (N8N102)</h3><p>n8n Academy</p><a class="text-link" href="assets/certifications/n8n-102.pdf" target="_blank" rel="noopener noreferrer">View certificate ↗<span class="visually-hidden"> (opens in a new tab)</span></a></div></article><article class="col-md-6"><div class="certificate-entry h-100"><p class="certificate-date"><time datetime="2026-12-05">December 5, 2026</time></p><h3>Essentials: Your First Workflows (N8N101)</h3><p>n8n Academy</p><a class="text-link" href="assets/certifications/n8n-101.pdf" target="_blank" rel="noopener noreferrer">View certificate ↗<span class="visually-hidden"> (opens in a new tab)</span></a></div></article></div></div></section>
 
-function changeStock(id, amount) {
-  const item = inventory.find(item =&gt; item.id === id);
-  if (!item) return;
-  item.quantity = Math.max(0, item.quantity + amount);
-  saveData('lj-inventory-v1', inventory);
-  renderInventory();
-}</code></pre><p>The full implementation is in <strong>mini-systems.js</strong>.</p></div></details>
-</div>
-<div class="lab-preview">
-<div class="lab-preview-top"><span class="lab-traffic"><i></i><i></i><i></i></span><span>inventory-tracker / app</span><span class="lab-preview-live">● DEMO</span></div>
-<div class="lab-app">
-<div class="lab-app-heading"><div><span class="lab-app-eyebrow">STOCK CONTROL / SAMPLE DATA</span><h4>Inventory overview</h4></div><span aria-hidden="true" class="lab-app-icon">▦</span></div>
-<div class="lab-kpis"><div><span>Products</span><strong id="inventory-count">0</strong></div><div><span>Low stock (≤ 5)</span><strong id="inventory-low">0</strong></div></div>
-<form autocomplete="off" class="lab-form lab-form-inventory" id="inventory-form"><label>Product name<input id="inventory-name" maxlength="40" name="name" placeholder="e.g. Flash drive" required="" type="text"/></label><label>Quantity<input id="inventory-quantity" max="9999" min="0" name="quantity" required="" type="number" value="10"/></label><button class="lab-action" type="submit">+ Add item</button></form>
-<div class="lab-list-heading"><strong>Product list</strong><label class="lab-search"><span aria-hidden="true">⌕</span><input aria-label="Search inventory items" id="inventory-search" maxlength="40" placeholder="Search items" type="search"/></label></div>
-<div aria-live="polite" class="lab-list" id="inventory-list"></div>
-</div>
-</div>
-</div>
-<div aria-labelledby="tab-tasks" class="lab-panel" hidden="" id="panel-tasks" role="tabpanel" tabindex="0">
-<div class="lab-info">
-<div class="lab-info-overline">LOCAL DEMO · 02 / 03</div>
-<div aria-hidden="true" class="lab-info-icon">☑</div>
-<h3>Task<br/><em>Manager.</em></h3>
-<p>Organize everyday tasks, assign a priority, mark work as done, and filter what's left to finish.</p>
-<div class="lab-tags"><span>Task states</span><span>Filters</span><span>LocalStorage</span></div>
-<details class="lab-code-details"><summary><span>⌘</span> View JavaScript code <span aria-hidden="true">↗</span></summary><div class="lab-code-inner"><div class="lab-code-header"><span>tasks.js · example functions</span><button class="lab-copy" data-copy-snippet="" type="button">Copy code</button></div><pre><code>// Task manager: save a task, toggle its status
-function addTask(title, priority) {
-  tasks.unshift({ id: makeId(), title, priority, done: false });
-  saveData('lj-tasks-v1', tasks);
-  renderTasks();
-}
-
-function toggleTask(id) {
-  const task = tasks.find(task =&gt; task.id === id);
-  if (!task) return;
-  task.done = !task.done;
-  saveData('lj-tasks-v1', tasks);
-  renderTasks();
-}</code></pre><p>The full implementation is in <strong>mini-systems.js</strong>.</p></div></details>
-</div>
-<div class="lab-preview">
-<div class="lab-preview-top"><span class="lab-traffic"><i></i><i></i><i></i></span><span>task-manager / app</span><span class="lab-preview-live">● DEMO</span></div>
-<div class="lab-app">
-<div class="lab-app-heading"><div><span class="lab-app-eyebrow">FOCUS MODE / SAMPLE DATA</span><h4>Today's priorities</h4></div><span aria-hidden="true" class="lab-app-icon">☑</span></div>
-<div class="lab-kpis"><div><span>Total tasks</span><strong id="tasks-total">0</strong></div><div><span>Completed</span><strong id="tasks-done">0</strong></div></div>
-<form autocomplete="off" class="lab-form lab-form-tasks" id="tasks-form"><label>New task<input id="task-title" maxlength="70" name="task" placeholder="What needs to get done?" required="" type="text"/></label><label>Priority<select id="task-priority" name="priority"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select></label><button class="lab-action" type="submit">+ Add task</button></form>
-<div class="lab-list-heading"><strong>My tasks</strong><div aria-label="Filter tasks" class="lab-filter-row" role="group"><button aria-pressed="true" class="lab-mini-filter active" data-task-filter="all" type="button">All</button><button aria-pressed="false" class="lab-mini-filter" data-task-filter="active" type="button">Active</button><button aria-pressed="false" class="lab-mini-filter" data-task-filter="done" type="button">Done</button></div></div>
-<div aria-live="polite" class="lab-list" id="tasks-list"></div>
-</div>
-</div>
-</div>
-<div aria-labelledby="tab-grades" class="lab-panel" hidden="" id="panel-grades" role="tabpanel" tabindex="0">
-<div class="lab-info">
-<div class="lab-info-overline">LOCAL DEMO · 03 / 03</div>
-<div aria-hidden="true" class="lab-info-icon">◈</div>
-<h3>Grade<br/><em>Calculator.</em></h3>
-<p>Enter subjects, grades, and units to calculate a weighted average instantly. A practical little tool for student life.</p>
-<div class="lab-tags"><span>Form validation</span><span>Weighted average</span><span>Math logic</span></div>
-<details class="lab-code-details"><summary><span>⌘</span> View JavaScript code <span aria-hidden="true">↗</span></summary><div class="lab-code-inner"><div class="lab-code-header"><span>grades.js · core calculation</span><button class="lab-copy" data-copy-snippet="" type="button">Copy code</button></div><pre><code>// Grade calculator: calculate a weighted average
-function calculateAverage(subjects) {
-  const totalUnits = subjects.reduce(
-    (sum, subject) =&gt; sum + subject.units, 0
-  );
-  if (totalUnits === 0) return null;
-  const weightedSum = subjects.reduce(
-    (sum, subject) =&gt; sum + subject.grade * subject.units, 0
-  );
-  return weightedSum / totalUnits;
-}
-
-// Demo passing benchmark: 75 / 100
-const average = calculateAverage(subjects);
-const passed = average !== null &amp;&amp; average &gt;= 75;</code></pre><p>The full implementation is in <strong>mini-systems.js</strong>.</p></div></details>
-</div>
-<div class="lab-preview">
-<div class="lab-preview-top"><span class="lab-traffic"><i></i><i></i><i></i></span><span>grade-calculator / app</span><span class="lab-preview-live">● DEMO</span></div>
-<div class="lab-app">
-<div class="lab-app-heading"><div><span class="lab-app-eyebrow">STUDENT TOOL / SAMPLE DATA</span><h4>My grade calculator</h4></div><span aria-hidden="true" class="lab-app-icon">◈</span></div>
-<div class="lab-kpis lab-grades-kpis"><div><span>Weighted average / 100</span><strong id="grades-average">—</strong></div><div><span>Demo benchmark: 75</span><strong class="lab-kpi-status" id="grades-status">—</strong></div></div>
-<form autocomplete="off" class="lab-form lab-form-grades" id="grades-form"><label>Subject<input id="grade-subject" maxlength="42" name="subject" placeholder="e.g. Web Development" required="" type="text"/></label><label>Grade (0–100)<input id="grade-score" max="100" min="0" name="grade" placeholder="92" required="" step="0.01" type="number"/></label><label>Units<input id="grade-units" max="6" min="1" name="units" required="" step="1" type="number" value="3"/></label><button class="lab-action" type="submit">+ Add subject</button></form>
-<div class="lab-list-heading"><strong>Subject breakdown</strong><small>Average is weighted by units</small></div>
-<div aria-live="polite" class="lab-list" id="grades-list"></div>
-<p class="lab-disclaimer">75 is a sample passing benchmark only; this is not RTU's official grading formula.</p>
-</div>
-</div>
-</div>
-<p class="lab-footnote reveal">These are front-end exercises. Demo data stays in your browser; see mini-systems.js for the implementation.</p>
-</div>
-</section>
-
-    <section class="section journey-section" id="journey" aria-labelledby="journey-heading">
-      <div class="container split-section">
-        <div><p class="section-kicker"><span>05</span> / EXPERIENCE</p><h2 class="section-heading" id="journey-heading">Where I've<br/><em>learned.</em></h2></div>
-        <div class="timeline reveal">
-          <div class="timeline-item"><span class="timeline-date">2026 / DEGREE</span><div><h3>BS Information Technology</h3><p class="timeline-meta">Rizal Technological University</p><p>Graduated with a foundation in programming, software systems, and applied web development.</p></div></div>
-          <div class="timeline-item"><span class="timeline-date">2026 / CAPSTONE</span><div><h3>e-Kalinga</h3><p class="timeline-meta">Mandaluyong City Solo Parent Department</p><p>Developed a web platform for application workflows, membership records, renewals, and reporting.</p></div></div>
-          <div class="timeline-item"><span class="timeline-date">INTERNSHIP</span><div><h3>Web Development Intern</h3><p class="timeline-meta">Magellan Solutions</p><p>Worked with Laravel web systems, debugging, feature development, and maintenance.</p></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
-      <div class="container contact-layout">
-        <div class="reveal"><p class="section-kicker"><span>06</span> / CONTACT</p><h2 class="contact-title" id="contact-heading">Have something<br/>in <em>mind?</em></h2><p>If you have an idea, an opportunity, or just want to talk web development, my inbox is open.</p><a class="contact-email" href="mailto:itablelove@gmail.com">itablelove@gmail.com <span aria-hidden="true">↗</span></a></div>
-        <div class="contact-links reveal"><p class="contact-links-heading">OTHER PLACES /</p><a href="https://github.com/eljayyit17-afk" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.facebook.com/lovejoy.itable" target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span></a><button id="copy-github" type="button">Copy GitHub username <span aria-hidden="true">⧉</span></button></div>
-      </div>
-    </section>
+    <section class="contact-section" id="contact" aria-labelledby="contact-heading"><div class="container"><div class="row g-5 align-items-end"><div class="col-lg-7"><p class="eyebrow">06 / CONTACT</p><h2 id="contact-heading">Have something<br><em>in mind?</em></h2><p class="contact-copy">If you have an idea, an opportunity, or just want to talk web development, my inbox is open.</p><a class="contact-email" href="mailto:itablelove@gmail.com">itablelove@gmail.com</a></div><div class="col-lg-4 offset-lg-1 contact-links"><a href="https://github.com/eljayyit17-afk" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a><a href="https://www.facebook.com/lovejoy.itable" target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a><a href="./CV-ITABLE,LOVE%20JOY%202.pdf" download="CV-ITABLE,LOVE JOY 2.pdf">Download résumé <span aria-hidden="true">↓</span></a></div></div></div></section>
+    <section class="content-section section-soft" id="creative" aria-labelledby="creative-heading"><div class="container"><div class="section-heading row g-4 align-items-end"><div class="col-lg-7"><p class="eyebrow">02 / CREATIVE PORTFOLIO</p><h2 id="creative-heading">Beyond the code.</h2></div><div class="col-lg-5"><p class="section-intro">A collection of promotional posters, social media visuals, and digital content materials I've created for campaigns, announcements, and online engagement.</p></div></div><p class="creative-history-note">Historical creative work samples, not current advertisements.</p><section class="creative-highlights" aria-labelledby="creative-highlights-heading"><div class="creative-subheading"><div><p class="eyebrow">A CURATED SELECTION</p><h3 id="creative-highlights-heading">Featured Creative Highlights</h3></div><p>Tap any card to view the full artwork.</p></div><div class="creative-highlight-stack" aria-live="polite"></div></section><div class="creative-gallery-heading"><div><p class="eyebrow">THE FULL COLLECTION</p><h3>Creative work archive</h3></div><p>Browse the complete set by type.</p></div><div class="creative-toolbar"><div class="creative-filters" role="group" aria-label="Filter creative work"></div><button class="button button-secondary creative-view-all" type="button" aria-expanded="false">View All Creative Works</button></div><div class="creative-gallery" aria-live="polite"></div></div></section>
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="#top"><span class="brand-prompt" aria-hidden="true">~/</span><span class="brand-mark">lovejoy<span>.dev</span></span></a><p>© 2026 LOVE JOY ITABLE · HTML / CSS / JS</p><a class="back-top" href="#top">BACK TO TOP ↑</a></div></footer>
 
-  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description"><div class="dialog-inner"><button class="dialog-close" id="dialog-close" type="button" aria-label="Close project details">×</button><span class="dialog-kicker" id="dialog-kicker"></span><h2 id="dialog-title"></h2><p id="dialog-description"></p><div class="dialog-tech" id="dialog-tech"></div><div class="project-actions dialog-actions"><a id="dialog-source" class="button button-primary" target="_blank" rel="noopener noreferrer" hidden>View Source Code <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a><a id="dialog-demo" class="button button-outline" target="_blank" rel="noopener noreferrer" hidden>Open Live System <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></div></div></dialog>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <footer class="site-footer"><div class="container d-flex flex-wrap justify-content-between align-items-center gap-3"><a class="navbar-brand" href="#top">love joy<span>.</span></a><p>© 2026 Love Joy Itable · HTML / CSS / JavaScript</p><a class="text-link" href="#top">Back to top ↑</a></div></footer>
 </body>
 </html>
