@@ -169,7 +169,7 @@ mobileQuery.addEventListener?.('change', event => { if (!event.matches) closeMen
 
 // Scroll-triggered section and component reveals. Content remains visible when JS is unavailable.
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const revealItems = [...document.querySelectorAll('.content-section, .project-entry, .skill-group, .certificate-entry')];
+const revealItems = [...document.querySelectorAll('.content-section, .skill-group, .certificate-entry')];
 revealItems.forEach((item, index) => {
   item.classList.add('reveal');
   item.style.setProperty('--reveal-delay', `${Math.min((index % 4) * 45, 135)}ms`);
@@ -212,137 +212,6 @@ if ('IntersectionObserver' in window) {
 
 // Project filters are additive enhancement; without JS all projects remain visible.
 const projectCards = [...document.querySelectorAll('#projects article')];
-const projectCategories = ['community', 'management', 'management', 'assessment'];
-projectCards.forEach((card, index) => { card.dataset.category = projectCategories[index] || 'other'; });
-
-const attendifyScreenshot = document.querySelector('[data-screenshot-slot="attendify"]');
-if (attendifyScreenshot) {
-  const attendifyImageLink = document.createElement('a');
-  attendifyImageLink.className = 'project-media project-media-image';
-  attendifyImageLink.href = 'assets/projects/attendify.png';
-  attendifyImageLink.target = '_blank';
-  attendifyImageLink.rel = 'noopener noreferrer';
-  attendifyImageLink.innerHTML = '<img src="assets/projects/attendify.png" alt="Attendify attendance monitoring system interface" loading="lazy"><span class="visually-hidden">Open the full-size Attendify project image</span>';
-  attendifyScreenshot.replaceWith(attendifyImageLink);
-}
-
-const visitflowScreenshot = document.querySelector('[data-screenshot-slot="visitflow"]');
-if (visitflowScreenshot) {
-  const visitflowImageLink = document.createElement('a');
-  visitflowImageLink.className = 'project-media project-media-image';
-  visitflowImageLink.href = 'assets/projects/VisitFlow.png';
-  visitflowImageLink.target = '_blank';
-  visitflowImageLink.rel = 'noopener noreferrer';
-  visitflowImageLink.innerHTML = '<img src="assets/projects/VisitFlow.png" alt="VisitFlow visitor management system interface" loading="lazy"><span class="visually-hidden">Open the full-size VisitFlow project image</span>';
-  visitflowScreenshot.replaceWith(visitflowImageLink);
-}
-
-const bigFiveScreenshot = document.querySelector('[data-screenshot-slot="big-five"]');
-if (bigFiveScreenshot) {
-  const bigFiveImageLink = document.createElement('a');
-  bigFiveImageLink.className = 'project-media project-media-image';
-  bigFiveImageLink.href = 'assets/projects/BigFivePT.png';
-  bigFiveImageLink.target = '_blank';
-  bigFiveImageLink.rel = 'noopener noreferrer';
-  bigFiveImageLink.innerHTML = '<img src="assets/projects/BigFivePT.png" alt="Big Five Personality Test interface" loading="lazy"><span class="visually-hidden">Open the full-size Big Five Personality Test project image</span>';
-  bigFiveScreenshot.replaceWith(bigFiveImageLink);
-}
-
-const isLocalPortfolio = window.location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
-const attendifyCard = projectCards.find(card => card.querySelector('h3')?.textContent.trim() === 'Attendify');
-const attendifyDetails = attendifyCard?.querySelector('.project-details');
-if (attendifyDetails && !attendifyCard.querySelector('[data-project-live-demo="attendify"]')) {
-  const actions = document.createElement('div');
-  actions.className = 'project-actions';
-  attendifyDetails.replaceWith(actions);
-  actions.append(attendifyDetails);
-  actions.insertAdjacentHTML('beforeend', '<button class="button button-secondary project-live-demo" type="button" data-project-live-demo="attendify" data-local-url="http://127.0.0.1:8002/login" data-public-url="" aria-describedby="attendify-demo-status" disabled>Live Demo <span aria-hidden="true">↗</span></button><span class="project-live-demo-note" id="attendify-demo-status">Public demo URL pending verification.</span>');
-}
-
-const attendifyDemoButton = attendifyCard?.querySelector('[data-project-live-demo="attendify"]');
-if (attendifyDemoButton) {
-  attendifyDemoButton.dataset.localUrl = 'https://attendify-psi-two.vercel.app';
-  attendifyDemoButton.dataset.publicUrl = 'https://attendify-psi-two.vercel.app';
-}
-
-const visitflowCard = projectCards.find(card => card.querySelector('h3')?.textContent.trim() === 'VisitFlow');
-const visitflowDetails = visitflowCard?.querySelector('.project-details');
-if (visitflowDetails && !visitflowCard.querySelector('[data-project-live-demo="visitflow"]')) {
-  const actions = document.createElement('div');
-  actions.className = 'project-actions';
-  visitflowDetails.replaceWith(actions);
-  actions.append(visitflowDetails);
-  actions.insertAdjacentHTML('beforeend', '<button class="button button-secondary project-live-demo" type="button" data-project-live-demo="visitflow" data-local-url="http://127.0.0.1:8003" data-public-url="" aria-describedby="visitflow-demo-status" disabled>Live Demo <span aria-hidden="true">â†—</span></button><span class="project-live-demo-note" id="visitflow-demo-status">Public demo URL pending verification.</span>');
-}
-
-const visitflowProductionUrl = 'https://visitflow-nine.vercel.app/';
-const visitflowDemoButton = visitflowCard?.querySelector('[data-project-live-demo="visitflow"]');
-if (visitflowDemoButton) {
-  visitflowDemoButton.dataset.localUrl = visitflowProductionUrl;
-  visitflowDemoButton.dataset.publicUrl = visitflowProductionUrl;
-}
-
-const bigFiveCard = projectCards.find(card => card.querySelector('h3')?.textContent.trim() === 'Big Five Personality Test');
-const bigFiveDetails = bigFiveCard?.querySelector('.project-details');
-if (bigFiveDetails && !bigFiveCard.querySelector('[data-project-live-demo="big-five"]')) {
-  const actions = document.createElement('div');
-  actions.className = 'project-actions';
-  bigFiveDetails.replaceWith(actions);
-  actions.append(bigFiveDetails);
-  actions.insertAdjacentHTML('beforeend', '<button class="button button-secondary project-live-demo" type="button" data-project-live-demo="big-five" data-local-url="https://big-five-personality-test-phi.vercel.app" data-public-url="https://big-five-personality-test-phi.vercel.app" aria-describedby="big-five-demo-status" disabled>Live Demo <span aria-hidden="true">&#8599;</span></button><span class="project-live-demo-note" id="big-five-demo-status">Verified production demo · opens in a new tab.</span>');
-}
-
-document.querySelectorAll('[data-project-live-demo]').forEach(demoButton => {
-  const arrow = demoButton.querySelector('span[aria-hidden="true"]');
-  if (arrow) arrow.innerHTML = '&#8599;';
-  const status = document.querySelector(`#${demoButton.getAttribute('aria-describedby')}`);
-  const destination = isLocalPortfolio ? demoButton.dataset.localUrl : demoButton.dataset.publicUrl?.trim();
-  if (destination) {
-    const demoLink = document.createElement('a');
-    demoLink.className = demoButton.className;
-    demoLink.href = destination;
-    demoLink.target = '_blank';
-    demoLink.rel = 'noopener noreferrer';
-    demoLink.innerHTML = demoButton.innerHTML;
-    const demoLinkArrow = demoLink.querySelector('span[aria-hidden="true"]');
-    if (demoLinkArrow) demoLinkArrow.innerHTML = '&#8599;';
-    demoButton.replaceWith(demoLink);
-    if (status && demoButton.dataset.publicUrl === destination) status.textContent = 'Verified production demo - opens in a new tab.';
-    if (status) status.textContent = 'Local demo · opens in a new tab.';
-  } else if (status) {
-    status.textContent = 'Public demo URL pending verification.';
-  }
-});
-
-const bigFiveDemoStatus = document.querySelector('#big-five-demo-status');
-if (bigFiveDemoStatus) bigFiveDemoStatus.textContent = 'Verified production demo - opens in a new tab.';
-const visitflowDemoStatus = document.querySelector('#visitflow-demo-status');
-if (visitflowDemoStatus) visitflowDemoStatus.textContent = 'Verified production demo - opens in a new tab.';
-const attendifyDemoStatus = document.querySelector('#attendify-demo-status');
-if (attendifyDemoStatus) attendifyDemoStatus.textContent = 'Public read-only demo - opens in a new tab.';
-
-document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
-  const filter = button.dataset.filter;
-  window.clearTimeout(window.projectFilterTimer);
-  document.querySelectorAll('[data-filter]').forEach(item => {
-    const active = item === button;
-    item.classList.toggle('is-active', active);
-    item.setAttribute('aria-pressed', String(active));
-  });
-  const cardsToHide = [];
-  projectCards.forEach(card => {
-    const show = filter === 'all' || card.dataset.category === filter;
-    if (show) {
-      card.hidden = false;
-      requestAnimationFrame(() => card.classList.remove('is-filtered'));
-    } else {
-      card.classList.add('is-filtered');
-      cardsToHide.push(card);
-    }
-  });
-  window.projectFilterTimer = window.setTimeout(() => cardsToHide.forEach(card => { card.hidden = true; }), 220);
-}));
-
 // Add keyboard-friendly labels/tooltips to technology marks without duplicating visible copy.
 document.querySelectorAll('#skills .skill-tile').forEach(item => {
   const label = item.querySelector('.skill-label')?.textContent.trim() || item.textContent.trim();
@@ -457,38 +326,68 @@ window.addEventListener('scroll', () => backToTop?.classList.toggle('is-visible'
 
 // Featured project rail: manual, keyboard-friendly, and paused outside the viewport.
 const carousel = document.querySelector('.project-carousel');
-const carouselTrack = document.querySelector('.project-track');
-const carouselCards = [...document.querySelectorAll('.project-track > article')];
-const carouselStatus = document.querySelector('.carousel-status');
-const carouselDots = document.querySelector('.carousel-dots');
-let carouselIndex = 0;
-if (carouselDots) {
-  carouselCards.forEach((card, index) => {
+const controls = carousel.querySelector('.carousel-controls');
+const dots = carousel.querySelector('.carousel-dots');
+const statusLabel = carousel.querySelector('.carousel-status');
+let slides = projectCards;
+let currentSlide = 0;
+
+function showProject(index) {
+  currentSlide = (index + slides.length) % slides.length;
+  const active = slides[currentSlide];
+  const moveFocus = projectCards.some(card => card !== active && card.contains(document.activeElement));
+  projectCards.forEach(card => {
+    card.hidden = card !== active;
+    if (card.hidden) card.querySelector('details').open = false;
+  });
+  [...dots.children].forEach((dot, n) => dot.setAttribute('aria-pressed', String(n === currentSlide)));
+  statusLabel.textContent = [currentSlide + 1, slides.length].map(n => String(n).padStart(2, '0')).join(' / ');
+  if (moveFocus) active.querySelector('a').focus({preventScroll: true});
+}
+
+function filterProjects(category) {
+  slides = projectCards.filter(card => category === 'all' || card.dataset.category === category);
+  controls.hidden = slides.length < 2;
+  dots.replaceChildren(...slides.map((card, index) => {
     const dot = document.createElement('button');
-    dot.className = 'carousel-dot';
     dot.type = 'button';
-    dot.setAttribute('role', 'tab');
-    dot.setAttribute('aria-label', `Show project ${index + 1}`);
-    dot.addEventListener('click', () => updateCarousel(index));
-    carouselDots.append(dot);
-  });
+    dot.className = 'carousel-dot';
+    dot.setAttribute('aria-label', 'Show ' + card.querySelector('h3').textContent);
+    dot.addEventListener('click', () => showProject(index));
+    return dot;
+  }));
+  showProject(0);
 }
-function updateCarousel(nextIndex) {
-  if (!carouselCards.length) return;
-  carouselIndex = (nextIndex + carouselCards.length) % carouselCards.length;
-  carouselCards.forEach((card, index) => {
-    const active = index === carouselIndex;
-    card.classList.toggle('is-active', active);
+
+const filters = document.querySelectorAll('#projects [data-filter]');
+filters.forEach(button => button.addEventListener('click', () => {
+  filters.forEach(item => {
+    item.classList.toggle('is-active', item === button);
+    item.setAttribute('aria-pressed', String(item === button));
   });
-  if (carouselTrack && carouselCards[carouselIndex]) {
-    const gap = parseFloat(getComputedStyle(carouselTrack).gap) || 0;
-    const step = carouselCards[carouselIndex].getBoundingClientRect().width + gap;
-    const maxTranslate = Math.max(0, carouselTrack.scrollWidth - carouselTrack.parentElement.clientWidth);
-    carouselTrack.style.transform = `translateX(-${Math.min(carouselIndex * step, maxTranslate)}px)`;
-  }
-  if (carouselStatus) carouselStatus.textContent = `${String(carouselIndex + 1).padStart(2, '0')} / ${String(carouselCards.length).padStart(2, '0')}`;
-  carouselDots?.querySelectorAll('.carousel-dot').forEach((dot, index) => dot.setAttribute('aria-selected', String(index === carouselIndex)));
-}
+  filterProjects(button.dataset.filter);
+}));
+filterProjects('all');
+controls.querySelectorAll('[data-carousel-direction]').forEach(button => {
+  button.addEventListener('click', () => showProject(currentSlide + (button.dataset.carouselDirection === 'next' ? 1 : -1)));
+});
+carousel.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || slides.length < 2) return;
+  if (event.key === 'ArrowRight') showProject(currentSlide + 1);
+  if (event.key === 'ArrowLeft') showProject(currentSlide - 1);
+});
+let swipeStart;
+carousel.addEventListener('touchstart', event => {
+  swipeStart = event.touches.length === 1 ? event.touches[0] : null;
+}, { passive: true });
+carousel.addEventListener('touchend', event => {
+  if (!swipeStart || slides.length < 2) return;
+  const end = event.changedTouches[0];
+  const dx = swipeStart.clientX - end.clientX;
+  const dy = swipeStart.clientY - end.clientY;
+  swipeStart = null;
+  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) showProject(currentSlide + Math.sign(dx));
+}, { passive: true });
 
 // Accessible category tabs are progressive enhancement over the full skill list.
 const skillGroups = [...document.querySelectorAll('.skill-group')];
@@ -544,24 +443,6 @@ motionToggle.addEventListener('click', () => {
   motionToggle.textContent = paused ? 'Play motion' : 'Pause motion';
   motionToggle.setAttribute('aria-pressed', String(paused));
 });
-if (carouselCards.length) {
-  updateCarousel(0);
-  carousel?.querySelectorAll('[data-carousel-direction]').forEach(button => button.addEventListener('click', () => {
-    updateCarousel(carouselIndex + (button.dataset.carouselDirection === 'next' ? 1 : -1));
-  }));
-  carousel?.addEventListener('keydown', event => {
-    if (event.key === 'ArrowRight') updateCarousel(carouselIndex + 1);
-    if (event.key === 'ArrowLeft') updateCarousel(carouselIndex - 1);
-  });
-  let touchStartX = 0;
-  carousel?.addEventListener('touchstart', event => { touchStartX = event.changedTouches[0].clientX; }, { passive: true });
-  carousel?.addEventListener('touchend', event => {
-    const distance = event.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(distance) > 45) updateCarousel(carouselIndex + (distance < 0 ? 1 : -1));
-  }, { passive: true });
-  window.addEventListener('resize', () => updateCarousel(carouselIndex));
-}
-
 // Create only a handful of petals, then pause them when the hero is not visible.
 const sakuraField = document.querySelector('.sakura-field');
 const shouldAnimatePetals = !reducedMotion.matches && sakuraField;

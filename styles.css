@@ -207,18 +207,44 @@ em { color: var(--color-ink); font-style: italic; }
 .sakura-field { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .sakura-petal { position: absolute; top: -2rem; width: .7rem; height: 1rem; border-radius: 70% 30% 70% 30%; background: var(--color-accent); opacity: .55; animation: petal-fall var(--petal-duration, 12s) linear var(--petal-delay, 0s) infinite; }
 @keyframes petal-fall { 0% { transform: translate3d(0, -2rem, 0) rotate(0deg); } 45% { transform: translate3d(var(--petal-drift, 3rem), 45vh, 0) rotate(150deg); } 100% { transform: translate3d(calc(var(--petal-drift, 3rem) * -1), 110vh, 0) rotate(320deg); } }
-.project-carousel { position: relative; overflow: hidden; }
-.project-track { display: flex; gap: 1.5rem; overflow: visible; padding: .25rem .25rem 1rem; perspective: 1000px; transition: transform .42s cubic-bezier(.22, .61, .36, 1); will-change: transform; }
-.project-track > article { flex: 0 0 min(72%, 48rem); min-width: 0; }
-.project-track .project-entry { height: 100%; transition: transform .25s ease, box-shadow .25s ease; }
-.project-track > article.is-active .project-entry { transform: translateY(-.25rem) rotateY(-1deg); box-shadow: .45rem .45rem 0 var(--color-accent); }
+.project-track { padding: .25rem .6rem .75rem .25rem; }
+.project-track article[hidden], .carousel-controls[hidden] { display: none; }
+.project-track .project-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: center;
+  padding: clamp(1rem, 3vw, 2.25rem);
+  box-shadow: .4rem .4rem var(--color-accent);
+}
+.project-track .project-media { aspect-ratio: auto; margin: 0; display: block; cursor: zoom-in; }
+.project-track img { height: auto; }
+.preview-caption { display: block; padding: .6rem 1rem; border-top: 1px solid; text-align: right; font-weight: 600; }
+.project-copy .project-meta { text-transform: uppercase; margin: 0 0 .85rem; }
+.project-copy h3 { margin-bottom: .75rem; }
+.project-copy .project-tags { padding-top: 1rem; }
+.project-copy .project-actions { align-items: center; gap: 1.25rem; margin: 1.25rem 0 .5rem; font-size: .85rem; }
+.project-copy .project-live-demo-note { flex: auto; }
+.project-copy details { margin-top: 1rem; }
+.project-carousel :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+@media (max-width: 991.98px) {
+  .project-track .project-entry { grid-template-columns: minmax(0,1fr); gap: 1.25rem; }
+  .project-carousel .carousel-controls { gap: .3rem; }
+  .project-carousel .carousel-status { min-width: 4rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-track article:not([hidden]) { animation: project-in .32s ease-out; }
+  @keyframes project-in { from { opacity: .35; transform: translateX(.8rem); } }
+}
 .carousel-controls { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.25rem; }
 .carousel-button { width: 2.75rem; height: 2.75rem; border: 1px solid var(--color-ink); background: var(--color-background); color: var(--color-ink); font-size: 1.25rem; }
 .carousel-button:hover, .carousel-button:focus-visible { background: var(--color-accent); }
 .carousel-status { min-width: 7rem; text-align: center; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-.carousel-dots { display: flex; gap: .35rem; align-items: center; }
-.carousel-dot { width: .45rem; height: .45rem; padding: 0; border: 1px solid var(--color-ink); border-radius: 50%; background: transparent; }
-.carousel-dot[aria-selected="true"] { background: var(--color-ink); }
+.carousel-dots { display: flex; }
+.carousel-dot { display: grid; place-items: center; width: 1.65rem; height: 2.75rem; padding: 0; background: transparent; border: 0; }
+.carousel-dot::after { content: ""; width: .55rem; height: .55rem; border-radius: 50%; border: 1px solid var(--color-ink); }
+.carousel-dot[aria-pressed="true"]::after, .carousel-dot:hover::after { background: var(--color-ink); }
+.carousel-controls .carousel-status { margin: 0; }
 .motion-toggle { align-self: center; padding: .35rem .55rem; border: 1px solid var(--color-warm); border-radius: 4px; background: var(--color-secondary); color: var(--color-ink); font: inherit; font-size: .72rem; }
 .motion-toggle:hover, .motion-toggle:focus-visible { background: var(--color-accent-soft); }
 .motion-paused *, .motion-paused *::before, .motion-paused *::after { animation-play-state: paused !important; transition-duration: 0ms !important; }
