@@ -9,7 +9,7 @@ const mainContent = document.querySelector('main');
   const section = document.getElementById(id);
   if (mainContent && section) mainContent.append(section);
 });
-const sectionLabels = { projects: '01 / SELECTED WORK', creative: '02 / CREATIVE PORTFOLIO', about: '03 / GET TO KNOW ME', skills: '04 / MY TOOLKIT', experience: '05 — PROFESSIONAL JOURNEY', certifications: '06 / CONTINUOUS LEARNING', contact: '07 / SAY HELLO' };
+const sectionLabels = { projects: '01 / SELECTED WORK', creative: '02 / CREATIVE PORTFOLIO', about: '03 / ABOUT ME', skills: '04 / DEVELOPMENT', experience: '05 / EXPERIENCE', certifications: '06 / CONTINUOUS LEARNING', contact: '07 / CONTACT' };
 Object.entries(sectionLabels).forEach(([id, label]) => {
   const labelNode = document.querySelector(`#${id} .eyebrow`);
   if (labelNode) labelNode.textContent = label;
@@ -19,18 +19,18 @@ document.querySelectorAll('.site-footer .navbar-brand').forEach(brand => { brand
 // Keep the hero copy aligned with the current portfolio direction.
 const heroEyebrow = document.querySelector('.intro-section .eyebrow');
 const heroActions = document.querySelector('.intro-actions');
-if (heroEyebrow) heroEyebrow.textContent = 'HELLO, NICE TO MEET YOU.';
+if (heroEyebrow) heroEyebrow.textContent = 'MUNTINLUPA, PHILIPPINES';
 if (heroActions) heroActions.innerHTML = '<div class="intro-primary-actions" aria-label="Primary actions"><a class="button button-primary" href="#projects">Explore my work</a><a class="button button-secondary" href="#contact">Get in touch</a></div><div class="intro-secondary-actions" aria-label="Secondary links"><a class="text-link intro-resume" href="./CV-ITABLE,LOVE%20JOY%202.pdf" target="_blank" rel="noopener noreferrer">View résumé <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a><a class="text-link intro-github" href="https://github.com/eljayyit17-afk" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></div><div class="intro-supporting-actions"><p class="intro-availability"><span class="opportunity-dot" aria-hidden="true"></span> Open to opportunities</p></div>';
 
 const experienceSection = document.querySelector('#experience');
 if (experienceSection) {
   const experiences = [
-    ['Magellan Solutions', 'Web Development Intern (OJT)', 'Web Development', ['Supported the development and maintenance of Laravel-based web applications.', 'Assisted with frontend and backend development tasks.', 'Worked with PHP, Tailwind CSS, JavaScript, and PostgreSQL.', 'Assisted in debugging and improving existing system functionality.']],
-    ['Dynamic Summit Life Insurance Agency', 'On-the-Job Training (OJT)', 'Administration & Digital Operations', ['Assisted with administrative tasks and document organization.', 'Supported email communication and daily office operations.', 'Gained experience using Meta Business Suite.', 'Assisted with digital content and promotional activities.']],
-    ['Freelance Virtual Assistant', 'Virtual Assistant', 'Freelancing & Digital Support', ['Provided administrative and digital support.', 'Created promotional posters and visual materials.', 'Prepared and published social media promotional content.', 'Gained experience with Slack, Meta Ads, and digital collaboration tools.']]
+    ['Magellan Solutions', 'Web Development Intern (OJT)', 'Web Development', ['Built and maintained features in Laravel applications.', 'Worked across PHP backend logic and responsive interfaces.', 'Used Tailwind CSS and JavaScript for UI work and PostgreSQL for data tasks.', 'Traced bugs and corrected existing application behavior.']],
+    ['Dynamic Summit Life Insurance Agency', 'On-the-Job Training (OJT)', 'Administration & Digital Operations', ['Organized office documents and maintained administrative records.', 'Handled routine email correspondence and day-to-day office tasks.', 'Used Meta Business Suite to support social media publishing.', 'Prepared promotional materials for digital campaigns.']],
+    ['Freelance Virtual Assistant', 'Virtual Assistant', 'Freelancing & Digital Support', ['Organized administrative work and prepared digital content for clients.', 'Designed promotional posters and social graphics.', 'Prepared and published posts for client campaigns.', 'Used Slack for coordination and Meta Ads for campaign support.']]
   ];
   const list = experiences.map(([organization, role, category, responsibilities], index) => `<article class="experience-entry"><div class="experience-summary"><span class="experience-icon" aria-hidden="true">${['✦', '✿', '◇'][index]}</span><div class="experience-heading"><p class="experience-organization">${organization}</p><h3>${role}</h3><p class="experience-category">${category}</p></div><button class="experience-toggle" type="button" aria-expanded="false" aria-controls="experience-details-${index + 1}"><span aria-hidden="true">+</span><span class="visually-hidden">Show responsibilities</span></button></div><div class="experience-details" id="experience-details-${index + 1}" hidden><ul>${responsibilities.map(item => `<li>${item}</li>`).join('')}</ul></div></article>`).join('');
-  experienceSection.innerHTML = `<div class="container"><div class="row g-5"><div class="col-lg-4"><p class="eyebrow">05 — PROFESSIONAL JOURNEY</p><h2 id="experience-heading">What I've done.</h2></div><div class="col-lg-7 offset-lg-1 experience-list">${list}</div></div></div>`;
+  experienceSection.innerHTML = `<div class="container"><div class="row g-5"><div class="col-lg-4"><p class="eyebrow">05 / EXPERIENCE</p><h2 id="experience-heading">Professional experience</h2></div><div class="col-lg-7 offset-lg-1 experience-list">${list}</div></div></div>`;
   experienceSection.querySelectorAll('.experience-toggle').forEach(toggle => toggle.addEventListener('click', () => {
     const details = document.getElementById(toggle.getAttribute('aria-controls'));
     const expanded = toggle.getAttribute('aria-expanded') === 'true';
@@ -50,13 +50,13 @@ const creativeWorks = [
   { title: 'Free Licensure Exam', category: 'Recruitment', image: 'assets/creative/licensure-exam.webp' }
 ];
 const creativeHighlights = creativeWorks.slice(0, 5);
-const creativeCategories = ['All works', 'Insurance Awareness', 'Insurance Promotions', 'Business & SaaS Promotional Graphics', 'Financial Awareness', 'Recruitment', 'Team Campaigns', 'Event Announcements', 'Social Media Engagement'];
+
 const creativeGallery = document.querySelector('.creative-gallery');
 const creativeFilters = document.querySelector('.creative-filters');
-const creativeViewAll = document.querySelector('.creative-view-all');
+
 const creativeHighlightStack = document.querySelector('.creative-highlight-stack');
 let creativeFilter = 'All works';
-let creativeShowAll = false;
+
 let creativeLightbox;
 let creativeLightboxIndex = 0;
 
@@ -77,22 +77,24 @@ function renderCreativeHighlights() {
 function renderCreativeGallery() {
   if (!creativeGallery) return;
   const filtered = creativeWorks.filter(work => creativeFilter === 'All works' || work.category === creativeFilter);
-  const visible = creativeShowAll ? filtered : filtered.slice(0, 6);
+  const visible = filtered;
   creativeGallery.innerHTML = visible.length ? visible.map(work => `<article class="creative-item">${creativeCardMarkup(work, creativeWorks.indexOf(work))}</article>`).join('') : '<p class="creative-empty">Additional samples are being held for review before publication.</p>';
-  if (creativeViewAll) {
-    creativeViewAll.textContent = creativeShowAll ? (filtered.length <= 6 ? 'All Approved Works Shown' : 'Show Featured Works') : 'View All Creative Works';
-    creativeViewAll.setAttribute('aria-expanded', String(creativeShowAll));
-  }
+
   bindCreativeCards(creativeGallery);
 }
 
 function renderCreativeFilters() {
   if (!creativeFilters) return;
-  creativeFilters.innerHTML = creativeCategories.map(category => {
-    const count = category === 'All works' ? creativeWorks.length : creativeWorks.filter(work => work.category === category).length;
-    return `<button class="creative-filter${category === creativeFilter ? ' is-active' : ''}" type="button" data-creative-filter="${category}" aria-pressed="${category === creativeFilter}"${count ? '' : ' disabled'}>${category}${count ? ` <span aria-hidden="true">${count}</span>` : ''}</button>`;
-  }).join('');
-  creativeFilters.querySelectorAll('[data-creative-filter]').forEach(button => button.addEventListener('click', () => { creativeFilter = button.dataset.creativeFilter; creativeShowAll = false; renderCreativeFilters(); renderCreativeGallery(); }));
+  const select = document.createElement('select');
+  select.className = 'creative-category-select';
+  select.setAttribute('aria-label','Filter creative work by category');
+  select.style.cssText = 'font:inherit;color:inherit;background:#fffaf4;border:1px solid #cda99e;border-radius:8px;padding:10px 14px;max-width:100%;cursor:pointer';
+  for (const category of new Set(['All works', ...creativeWorks.map(work => work.category)])) {
+    select.add(new Option(category, category));
+  }
+  select.value = creativeFilter;
+  select.onchange = () => { creativeFilter = select.value; renderCreativeGallery(); };
+  creativeFilters.replaceChildren(select);
 }
 
 function ensureCreativeLightbox() {
@@ -135,7 +137,7 @@ function openCreativeLightbox(index) {
   dialog.showModal();
 }
 
-creativeViewAll?.addEventListener('click', () => { creativeShowAll = !creativeShowAll; renderCreativeGallery(); });
+
 renderCreativeFilters();
 renderCreativeGallery();
 renderCreativeHighlights();
@@ -160,7 +162,7 @@ function toggleMenu() {
 
 menuButton?.addEventListener('click', toggleMenu);
 navigation?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-document.addEventListener('keydown', event => { if (event.key === 'Escape') { closeMenu(); closeCertificateDialog(); } });
+document.addEventListener('keydown', event => { if (event.key === 'Escape') { closeMenu();  } });
 document.addEventListener('click', event => {
   if (mobileQuery.matches && navigation?.classList.contains('show') &&
       !navigation.contains(event.target) && !menuButton?.contains(event.target)) closeMenu();
@@ -256,45 +258,8 @@ if (emailLink) {
   });
 }
 
-// Certificate previews use the supplied PDFs and retain the original links as a fallback.
-let certificateDialog;
-let certificateFrame;
-let certificateTitle;
-function closeCertificateDialog() { if (certificateDialog?.open) certificateDialog.close(); }
-function openCertificateDialog(title, source) {
-  if (!certificateDialog) return;
-  certificateTitle.textContent = title;
-  certificateFrame.src = `${source}#page=1&view=FitH`;
-  certificateDialog.showModal();
-}
-
-const certificateEntries = [...document.querySelectorAll('.certificate-entry')];
-if (certificateEntries.length) {
-  certificateDialog = document.createElement('dialog');
-  certificateDialog.className = 'certificate-dialog';
-  certificateDialog.setAttribute('aria-labelledby', 'certificate-dialog-title');
-  const inner = document.createElement('div');
-  inner.className = 'certificate-dialog-inner';
-  const closeButton = document.createElement('button');
-  closeButton.className = 'dialog-close';
-  closeButton.type = 'button';
-  closeButton.setAttribute('aria-label', 'Close certificate preview');
-  closeButton.textContent = '×';
-  certificateTitle = document.createElement('h2');
-  certificateTitle.id = 'certificate-dialog-title';
-  certificateFrame = document.createElement('iframe');
-  certificateFrame.title = 'Certificate preview';
-  const originalLink = document.createElement('a');
-  originalLink.className = 'text-link';
-  originalLink.target = '_blank';
-  originalLink.rel = 'noopener noreferrer';
-  originalLink.textContent = 'Open original PDF ↗';
-  inner.append(closeButton, certificateTitle, certificateFrame, originalLink);
-  certificateDialog.append(inner);
-  document.body.append(certificateDialog);
-  closeButton.addEventListener('click', closeCertificateDialog);
-  certificateDialog.addEventListener('click', event => { if (event.target === certificateDialog) closeCertificateDialog(); });
-  certificateEntries.forEach(entry => {
+// Retain the embedded previews and one direct PDF link per certificate.
+document.querySelectorAll('.certificate-entry').forEach(entry => {
     const link = entry.querySelector('a[href$=".pdf"]');
     if (!link) return;
     const source = link.getAttribute('href');
@@ -307,17 +272,8 @@ if (certificateEntries.length) {
     frame.loading = 'lazy';
     preview.append(frame);
     entry.prepend(preview);
-    const previewButton = document.createElement('button');
-    previewButton.className = 'certificate-preview-button';
-    previewButton.type = 'button';
-    previewButton.textContent = 'View larger preview';
-    previewButton.addEventListener('click', () => {
-      originalLink.href = source;
-      openCertificateDialog(title, source);
-    });
-    link.insertAdjacentElement('beforebegin', previewButton);
-  });
-}
+    link.setAttribute('aria-label', 'View Cert — ' + title + ' (opens in a new tab)');
+});
 
 // The existing footer link becomes a subtle back-to-top control after scrolling.
 const backToTop = document.querySelector('.site-footer .text-link');

@@ -22,6 +22,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 body { margin: 0; background: var(--color-background); color: var(--color-ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.7; }
 main { display: flex; flex-direction: column; }
 #projects { order: 1; }
+#leadflow { order: 1; }
 #creative { order: 2; }
 #about { order: 3; }
 #skills { order: 4; }
